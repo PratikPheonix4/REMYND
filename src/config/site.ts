@@ -1,45 +1,59 @@
 /* ==========================================================================
-   gym-portfolio — single source of truth for all copy, prices and contact.
+   GymRemind — single source of truth for all copy, prices and contact.
    Edit here to change anything that appears on the site.
    ========================================================================== */
 
 export const WHATSAPP_LINK = 'https://wa.me/91XXXXXXXXXX'; // placeholder constant
 
 export const site = {
-  name: 'GymRenewal',
+  name: 'GymRemind',
   tagline: 'Automatic WhatsApp renewal reminders for gyms',
 
   // ---------- Hero ----------
   hero: {
-    headline: 'Never lose a renewing member',
-    subline: 'Automatic WhatsApp renewal reminders for gyms.',
+    headlineLine1: 'Never lose a',
+    headlineLine2: 'renewing member.',
+    subtitle:
+      'Automatic WhatsApp renewal reminders for gyms.\nMembers scan once. You see everyone in one place.',
+    primaryCtaLabel: 'Get a live demo',
+    primaryCtaHref: WHATSAPP_LINK,
+    secondaryCtaLabel: 'How it works',
+    secondaryCtaHref: '#how-it-works',
   },
+
+  // ---------- Nav ----------
+  nav: [
+    { label: 'How it works', href: '#how-it-works' },
+    { label: 'Owner app', href: '#owner-app' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'FAQ', href: '#faq' },
+  ],
+  navButtonLabel: 'WhatsApp us',
+  navButtonHref: WHATSAPP_LINK,
+
+  // ---------- Hero ring cards ----------
+  ringCards: [
+    { label: 'Scan', caption: 'Members join by QR code' },
+    { label: 'Saved', caption: 'Plans live in your sheet' },
+    { label: 'Remind', caption: 'WhatsApp nudge before expiry' },
+    { label: 'Renew', caption: 'One-tap renewal link' },
+    { label: 'Track', caption: 'See who is expiring' },
+    { label: 'Paid', caption: 'Mark paid in one tap' },
+  ],
+
+  // ---------- Corner texts ----------
+  trustCorner: 'Made for independent gyms.',
+  calmCorner: 'Less chasing.\nMore renewals.',
 
   // ---------- How it works ----------
   howItWorks: [
-    {
-      step: 'Scan',
-      title: 'Members scan a QR card',
-      body: 'Each member scans a QR code and fills a short Google Form.',
-    },
-    {
-      step: 'Saved',
-      title: 'Details land in your sheet',
-      body: 'Responses flow into the gym’s own Google Sheet automatically.',
-    },
-    {
-      step: 'Reminded',
-      title: 'WhatsApp nudge before expiry',
-      body: 'A daily n8n workflow sends a reminder before a plan expires.',
-    },
-    {
-      step: 'Tracked',
-      title: 'See who is expiring',
-      body: 'The owner app lists every member with search, filters and a mark-paid button.',
-    },
+    { label: 'Scan the QR', body: 'Members scan a QR card and fill a short Google Form.' },
+    { label: 'Saved in your Google Sheet', body: 'Responses flow into the gym’s own Google Sheet automatically.' },
+    { label: 'WhatsApp reminder before expiry', body: 'A daily n8n workflow sends a reminder before each plan expires.' },
+    { label: 'You see everyone on your phone', body: 'The owner app lists every member with search, filters and a mark-paid button.' },
   ],
 
-  // ---------- Owner app mockup ----------
+  // ---------- Owner app ----------
   ownerApp: {
     title: 'The owner app',
     subtitle: 'Phone view — fictional members, real filters',
@@ -56,7 +70,7 @@ export const site = {
   // ---------- Pricing ----------
   pricing: {
     metaNote:
-      "Meta's WhatsApp message charges are extra — about Rs 0.12 to Rs 0.86 per reminder plus GST, paid by the gym directly to Meta.",
+      "Meta's WhatsApp message charges are extra — about Rs 0.12 to Rs 0.86 per reminder plus GST depending on message type, paid by the gym directly to Meta. Check Meta's current India rate before launch.",
     packs: [
       {
         name: 'Standard',
@@ -64,7 +78,7 @@ export const site = {
         monthly: 'Rs 799 per month',
         locations: 'One location',
         includes: [
-          'Google Form + QR code',
+          'Signup form and QR',
           'WhatsApp reminders',
           'Owner app',
           'Staff training',
@@ -87,6 +101,33 @@ export const site = {
     ],
   },
 
+  // ---------- Reviews ----------
+  reviews: [
+    { name: 'Sample gym owner', place: 'Bhubaneswar', text: 'Members scan in seconds and the reminders arrive right on time.', isSample: true },
+    { name: 'Sample owner', place: 'Cuttack', text: 'It is simple to see who is expiring and mark who has paid.', isSample: true },
+    { name: 'Sample manager', place: 'Puri', text: 'The QR form saved us hours of chasing renewals by hand.', isSample: true },
+  ],
+
+  // ---------- FAQ ----------
+  faqs: [
+    {
+      question: 'Why a monthly fee?',
+      answer: 'Covers server costs, WhatsApp message templates, platform updates and support.',
+    },
+    {
+      question: 'How does the gym pay Meta?',
+      answer: 'WhatsApp messages are billed on the gym’s own WhatsApp Business account — Meta charges the gym directly.',
+    },
+    {
+      question: 'Who owns the data?',
+      answer: 'The gym — member details live in the gym’s own Google Sheet, not with us.',
+    },
+    {
+      question: 'Can I cancel?',
+      answer: 'Yes — you keep your data and your Google Sheet.',
+    },
+  ],
+
   // ---------- Contact ----------
   contact: {
     name: '[Your name]',
@@ -94,3 +135,10 @@ export const site = {
     whatsapp: WHATSAPP_LINK,
   },
 };
+
+/* Build-time warning: placeholder reviews must be swapped out before launch. */
+if (site.reviews.some((review) => review.isSample)) {
+  console.warn(
+    '[GymRemind] Sample reviews detected — replace src/data/reviews.ts with real reviews before launch.'
+  );
+}

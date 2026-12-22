@@ -1,5 +1,5 @@
 /* ==========================================================================
-   gym-portfolio — sample reviews (placeholders).
+   GymRemind — sample reviews (placeholders).
    Replace with real reviews before launch. Every entry carries isSample: true
    so it can be detected and swapped out.
    ========================================================================== */
@@ -35,6 +35,6 @@ export const reviews: Review[] = [
 /* Build-time / load-time warning: placeholder reviews must be swapped out. */
 if (reviews.some((review) => review.isSample)) {
   console.warn(
-    '[gym-portfolio] Sample reviews detected — replace src/data/reviews.ts with real reviews before launch.'
+    '[GymRemind] Sample reviews detected — replace src/data/reviews.ts with real reviews before launch.'
   );
 }
