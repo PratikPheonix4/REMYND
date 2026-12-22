@@ -1,100 +1,90 @@
-# GymRenewal portfolio
+# GymRemind — Gym Portfolio Site
 
-Portfolio site for automatic WhatsApp membership-renewal reminders for gyms.
-Members scan a QR card, fill a Google Form, details land in the gym's Google
-Sheet, and a daily n8n workflow sends WhatsApp reminders before plan expiry.
+Static portfolio site for **GymRemind**, an automatic WhatsApp membership renewal reminder service for gyms.
 
-Stack: Vite + React 19 + TypeScript. The hero is the ThreeUI "living-green"
-landing page served in a sandboxed iframe (see the Hero section below).
+- Members scan a QR card and fill a Google Form → details land in the gym's Google Sheet
+- A daily n8n workflow sends WhatsApp reminders before each plan expires
+- Gym owner gets a phone web app: member list, search, filters (expiring in 7 days / expired / fee pending), mark-paid button, renew button, one-tap WhatsApp link
 
-## Structure
+## Tech stack
 
-```
-src/
-  main.tsx             # entry point
-  App.tsx              # sections in order: Hero, How it works, Owner app,
-                       # Pricing, Reviews, FAQ, Contact
-  components/          # one component per section
-  config/site.ts       # single source of truth: all copy, prices, contact
-  data/reviews.ts      # placeholder reviews (isSample: true on every entry)
-  shaders/             # verified ThreeUI source (LandingPageFrame, pageTypography,
-                       # pageRecipes, threeui.css)
-  index.css            # Lexend-based design system, mobile first,
-                       # prefers-reduced-motion
-public/
-  landing-pages/
-    gym-hero.html          # authored hero copy (modified inner-green-3d.html)
-    inner-green-3d.html    # canonical reference (untouched)
-    inner-green-assets/    # three.min.js, card images, Lexend font
-```
+- Vite + React 19 + TypeScript
+- Tailwind CSS (via `tailwindcss ^3`) + shadcn/ui-style components in `src/components/ui/`
+- framer-motion for animations (`LazyMotion`, `MotionConfig`, `whileInView`, `cubicBezier`)
+- Lucide React icons
 
 ## Scripts
 
-- `npm run dev` — dev server (localhost:5173)
-- `npx vite build` — production bundle (works; see note below)
-- `npm run preview` — serve the production bundle locally
+| Script | What it does |
+|--------|--------------|
+| `npm run dev` | Start dev server (localhost:5173 by default) |
+| `npm run build` | Type-check (`tsc -b`) then production build (`vite build`) |
+| `npm run lint` | Run `oxlint` |
+| `npm run preview` | Serve the production build locally |
 
-Note: `npm run build` runs `tsc -b && vite build`. `tsc -b` reports one
-pre-existing `TS6133` ("DM_MONO is declared but its value is never read") in
-`src/shaders/landing-pages/pageRecipes.ts`. That file is a verbatim copy of
-the ThreeUI bundle source (SHA-256 verified) and is intentionally left
-untouched; `vite build` itself succeeds and emits `dist/`.
+## Project structure
 
-## Hero
+```
+src/
+  main.tsx            # Entry point (StrictMode + App)
+  App.tsx             # Layout: hero + 6 reveal-animated sections, sticky nav, skip link
+  config/site.ts      # SINGLE SOURCE OF TRUTH — all copy, prices, contacts, links
+  index.css           # Tailwind directives + CSS variables + font stacks (Inter, Newsreader)
+  vite-env.d.ts       # Vite client types
+  components/
+    ui/button.tsx     # shadcn-style Button (cva variants, sizes, asChild/href)
+    lib/utils.ts      # cn() helper (clsx + tailwind-merge)
+    HowItWorks.tsx    # 4 steps from site config
+    OwnerApp.tsx      # Phone-frame mockup, 3 tabs, search, filters, mark-paid toggle
+    Pricing.tsx       # 2 pricing packs + Meta WhatsApp charge note
+    Reviews.tsx       # 3 sample reviews (isSample: true, placeholder labels)
+    FAQ.tsx           # Keyboard-usable accordion
+    Contact.tsx       # WhatsApp button + email
+  data/
+    reviews.ts        # Review type + sample reviews
+public/               # Static assets (add hero-man.webp here)
+```
 
-`src/components/Hero.tsx` renders `public/landing-pages/gym-hero.html` inside
-`LandingPageFrame` (the same sandboxed-frame contract as ThreeUI), with the
-`SYLVA_TYPOGRAPHY` recipe (Lexend, `primaryColor #ffffff`, heading/body weight
-300). The authored HTML file is never rewritten; typography is appended to the
-frame's head on load, so the file stays byte-exact.
+## Config editing guide (`src/config/site.ts`)
 
-Visible hero copy lives in `gym-hero.html`:
-- Headline: "Never lose a renewing member"
-- Subline: "Automatic WhatsApp renewal reminders for gyms."
-- Four text-only cards: Scan, Saved, Reminded, Tracked (replacing the two
-  authored photo cards).
+Everything visible on the site is in `src/config/site.ts`. Edit there instead of hunting through components:
 
-The iframe loads `three.min.js` from `/landing-pages/inner-green-assets/`
-(608,081 bytes, SHA-256 `8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271`,
-verified byte-for-byte against the ThreeUI bundle).
+| Section | What to change |
+|---------|----------------|
+| `site.name` / `site.tagline` | Brand name and tagline (nav, header) |
+| `site.hero` | Hero headline (two lines), subtitle (use `\n` for line breaks), primary/secondary CTA labels and hrefs |
+| `site.nav` | Navigation link labels and anchor hrefs |
+| `site.navButtonLabel` / `site.navButtonHref` | Top-right nav button (default: WhatsApp link) |
+| `site.ringCards` | The 6 hero ring cards (Scan / Saved / Remind / Renew / Track / Paid) |
+| `site.trustCorner` / `site.calmCorner` | Small hero footer lines |
+| `site.howItWorks` | 4 "how it works" steps (label + body) |
+| `site.ownerApp` | Owner-app title/subtitle, tab names, and the fictional member list (name, status, paid, phone) |
+| `site.pricing.packs[].includes` | Feature bullets per pack; `setup`/`monthly` prices |
+| `site.pricing.metaNote` | Meta WhatsApp charge disclosure |
+| `site.reviews` | Review cards — name, place, text, `isSample` |
+| `site.faqs` | FAQ question/answer pairs |
+| `site.contact` | Name, email, WhatsApp link for the Contact section |
 
-### Hero source drift (read before changing)
+### Pre-launch replacements (do before going live)
 
-The canonical page `public/landing-pages/inner-green-3d.html` is kept as the
-untouched reference. The registered ThreeUI bundle lists it as `sourceUrl`-only
-(no embedded code) with a registered SHA-256 of `69c3694b…`; the live page
-fetched from threeui.com hashes `c5de3e42e1a088aeb2fe6a0430dedc03664ed02c59ec0fb9432b5724fb51ed61`
-(198,295 bytes) and does not match the registered hash. Per the user's
-instruction, the live page was used as the reference and copied to
-`gym-hero.html`, whose visible text and two cards were then edited
-(headline, subline, two photo cards → four text cards). Three.js, shaders,
-motion, interactions and asset paths are untouched. A diff versus
-`inner-green-3d.html` confirms only the four edited blocks changed.
+1. **WhatsApp number** — replace `91XXXXXXXXXX` in `src/config/site.ts` (`WHATSAPP_LINK` constant) with a real number.
+2. **Reviews** — all 3 reviews are samples (`isSample: true`). Replace `src/data/reviews.ts` with real reviews; remove `isSample` and the build-time warning will disappear.
+3. **Contact details** — replace `[Your name]` and `[Your name]@example.com` in `site.contact`.
+4. **Hero image** — add `public/images/hero-man.webp` (download from your CDN) and reference it in the hero component (`src/components/ui/orbit-cards-hero.tsx` once the real hero source is provided).
+5. **Owner app members** — the member list is fictional sample data; replace with real or clearly-labeled data.
 
-## Content
+## Accessibility & motion
 
-All copy, prices and contact details live in `src/config/site.ts` — edit
-there to change anything on the site. WhatsApp placeholder:
-`https://wa.me/91XXXXXXXXXX` (replace with a real number before launch).
+- Skip-to-content link, keyboard-usable FAQ accordion (`aria-expanded` in sync), 44px tap targets on buttons, 4.5:1 contrast colors, `sr-only` focus styles.
+- `MotionConfig reducedMotion="user"` — `prefers-reduced-motion` removes motion. framer-motion uses `transform` + `opacity` only; easing is `cubicBezier(0.2, 0.8, 0.2, 1)`.
 
-Reviews in `src/data/reviews.ts` are clearly fictional placeholders
-("Sample gym owner, Bhubaneswar" etc.). Every entry carries `isSample: true`,
-the section and every card carry a visible "Sample feedback, placeholder"
-label, and the module emits a `console.warn` while samples remain. Replace
-with real reviews before launch — no invented numbers or results anywhere.
+## Notes
 
-## Verification
+- All reviews are fictional samples marked `isSample: true` with visible "Sample feedback, placeholder" labels — do not present as real testimonials.
+- Prices are illustrative (Rs amounts for India); replace with real pricing before launch.
+- WhatsApp links use the placeholder `https://wa.me/91XXXXXXXXXX`.
+- The real `orbit-cards-hero.tsx` component source was not included in the project brief paste; `src/App.tsx` currently uses a `HeroPlaceholder` built from `site.ts` copy. Supply the component source to swap it in.
 
-- Dev server starts cleanly; all sections render at mobile (390×844) and
-  desktop (1200×900) widths.
-- Hero iframe loads `gym-hero.html`; the authored page initializes its
-  Three.js scene (canvas present) and serves the new headline/subline/cards.
-- WhatsApp button (`Contact`) opens `https://wa.me/91XXXXXXXXXX`; member
-  WhatsApp links open personalized `wa.me` links.
-- No page console errors. Full-page visual checks of hero motion and the
-  phone mockup at arbitrary device pixel ratios were not performed in this
-  environment.
+## Deployment
 
-## License
-
-Unspecified. Add a license before publishing.
+`npm run build` outputs to `dist/`. Deploy the `dist/` folder to any static host (Vercel, Netlify, GitHub Pages, Cloudflare Pages, etc.).
