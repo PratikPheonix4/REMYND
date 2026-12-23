@@ -41,6 +41,12 @@ export const site = {
     { label: 'Paid', caption: 'Mark paid in one tap' },
   ],
 
+  // ---------- Hero floating cards ----------
+  floatingCards: [
+    { label: 'Scan & join', caption: 'Members scan a QR card to sign up.' },
+    { label: 'Auto reminders', caption: 'A WhatsApp nudge before each plan expires.' },
+  ],
+
   // ---------- Corner texts ----------
   trustCorner: 'Made for independent gyms.',
   calmCorner: 'Less chasing.\nMore renewals.',

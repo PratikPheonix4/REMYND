@@ -42,7 +42,7 @@ src/
     Contact.tsx       # WhatsApp button + email
   data/
     reviews.ts        # Review type + sample reviews
-public/               # Static assets (add hero-man.webp here)
+public/               # Static assets (includes images/hero-man.webp)
 ```
 
 ## Config editing guide (`src/config/site.ts`)
@@ -65,12 +65,22 @@ Everything visible on the site is in `src/config/site.ts`. Edit there instead of
 | `site.faqs` | FAQ question/answer pairs |
 | `site.contact` | Name, email, WhatsApp link for the Contact section |
 
+## Site changes (this release)
+
+Replaced the inline `HeroPlaceholder` in `src/App.tsx` with the real `OrbitHero` component (`src/components/ui/orbit-cards-hero.tsx`); all hero copy comes from `src/config/site.ts`:
+
+- Copy (SITE CHANGE b): brand, tagline, headline, subtitle, CTA labels, ring-card labels, floating-card labels, badge text and corner texts are all sourced from `site.ts` — no invented claims (the "Trusted by 50,000+ creators" line was removed, stock-face avatars replaced with a neutral icon chip).
+- Links (SITE CHANGE d): nav items, the top-right button and both CTAs take `label` + `href` props; same-page anchors scroll smoothly, external links open in a new tab.
+- Image (SITE CHANGE e): the hero head loads from `public/images/hero-man.webp` instead of a CDN data URI.
+- Mobile (SITE CHANGE f): below 768px the head and ring crop and scale around the centre, and nav/headline/subtitle/buttons stack as normal readable HTML.
+- Motion (SITE CHANGE g): the ring's animation loop pauses when the hero is off-screen or the tab is hidden (`IntersectionObserver` + `visibilitychange`).
+
 ### Pre-launch replacements (do before going live)
 
 1. **WhatsApp number** — replace `91XXXXXXXXXX` in `src/config/site.ts` (`WHATSAPP_LINK` constant) with a real number.
 2. **Reviews** — all 3 reviews are samples (`isSample: true`). Replace `src/data/reviews.ts` with real reviews; remove `isSample` and the build-time warning will disappear.
 3. **Contact details** — replace `[Your name]` and `[Your name]@example.com` in `site.contact`.
-4. **Hero image** — add `public/images/hero-man.webp` (download from your CDN) and reference it in the hero component (`src/components/ui/orbit-cards-hero.tsx` once the real hero source is provided).
+4. **Hero image** — `public/images/hero-man.webp` is added and referenced by the hero component (`src/components/ui/orbit-cards-hero.tsx`).
 5. **Owner app members** — the member list is fictional sample data; replace with real or clearly-labeled data.
 
 ## Accessibility & motion
@@ -83,7 +93,7 @@ Everything visible on the site is in `src/config/site.ts`. Edit there instead of
 - All reviews are fictional samples marked `isSample: true` with visible "Sample feedback, placeholder" labels — do not present as real testimonials.
 - Prices are illustrative (Rs amounts for India); replace with real pricing before launch.
 - WhatsApp links use the placeholder `https://wa.me/91XXXXXXXXXX`.
-- The real `orbit-cards-hero.tsx` component source was not included in the project brief paste; `src/App.tsx` currently uses a `HeroPlaceholder` built from `site.ts` copy. Supply the component source to swap it in.
+- `src/components/ui/orbit-cards-hero.tsx` is the real hero component; `src/App.tsx` renders it with copy from `src/config/site.ts`. The old `HeroPlaceholder` has been deleted.
 
 ## Deployment
 
