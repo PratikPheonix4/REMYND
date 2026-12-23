@@ -22,11 +22,13 @@ const CSS = `
 /* nav */
 .oh .logo{left:84px;top:30px;font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:28px}
 .oh .logo sup{font-size:10px;font-weight:500;vertical-align:top;position:relative;top:-1px;margin-left:1px;line-height:inherit}
-.oh .menu{left:520px;top:26px;width:397px;height:38px;border-radius:19px;background:#fbfaf7;box-shadow:inset 0 0 0 1px #ebe9e4,0 1px 2px rgba(0,0,0,.03);display:flex;align-items:center;padding:0 4px}
-.oh .menu a{height:30px;padding:0;border-radius:15px;display:grid;place-items:center;font-size:13.4px;font-weight:500;color:#1b1b1b;letter-spacing:-.01em;transition:background .25s}
+.oh .menu{left:0;right:0;top:26px;margin-inline:auto;width:max-content;height:38px;border-radius:19px;background:#fbfaf7;box-shadow:inset 0 0 0 1px #ebe9e4,0 1px 2px rgba(0,0,0,.03);display:flex;align-items:center;padding:0 4px;gap:2px}
+.oh .menu a{height:30px;padding:0 18px;width:auto;border-radius:15px;display:grid;place-items:center;font-size:13.4px;font-weight:500;color:#1b1b1b;letter-spacing:-.01em;white-space:nowrap;transition:background .25s}
 .oh .menu a:hover{background:#f1efea}
-.oh .menu a:nth-child(1){width:82px}.oh .menu a:nth-child(2){width:107px}.oh .menu a:nth-child(3){width:120px}.oh .menu a:nth-child(4){width:67px}
 .oh .menu a.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 10px -4px rgba(0,0,0,.08)}
+@media (max-width: 1279px){
+  .oh .menu a{padding:0 14px}
+}
 .oh .app{left:1224px;top:26px;width:133px;height:38px;border-radius:19px;background:#151515;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:500;letter-spacing:-.01em}
 .oh .app svg,.oh .btn svg{width:12px;height:12px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .oh .app:hover svg{transform:translate(2px,-2px)}
@@ -308,6 +310,12 @@ export function OrbitHero({
   .oh .abs.logo,.oh .abs.menu,.oh .abs.app,.oh .abs.h1,.oh .abs.sub,.oh .abs.btn{position:static!important;display:block;text-align:center;margin:0 auto}
   .oh .abs.menu{margin:0.5rem 0}
   .oh .abs.app{margin:0.4rem 0}
+  .oh .abs.menu{width:397px!important}
+  .oh .abs.menu a{padding:0!important}
+  .oh .abs.menu a:nth-child(1){width:82px!important}
+  .oh .abs.menu a:nth-child(2){width:107px!important}
+  .oh .abs.menu a:nth-child(3){width:120px!important}
+  .oh .abs.menu a:nth-child(4){width:67px!important}
   .oh .abs.h1{font-size:1.5rem;margin:0.8rem 0 0.3rem;line-height:1.25}
   .oh .abs.sub{font-size:0.9rem;margin:0.3rem 0 0.8rem;max-width:270px}
   .oh .abs.btn{display:inline-block;margin:0.25rem 0.5rem}
