@@ -51,7 +51,7 @@ export function OwnerApp() {
           <div className="border-[14px] border-nearblack rounded-[40px] bg-black overflow-hidden relative h-[760px] lg:h-[860px]">
             <div className="h-full bg-white text-nearblack font-sans overflow-hidden flex flex-col">
               <div className="p-4 lg:p-6 flex items-center justify-between">
-                <span className="text-lg lg:text-xl font-bold tracking-tight">GymRemind</span>
+                <span className="text-lg lg:text-xl font-bold tracking-tight">REMYND</span>
                 <button
                   type="button"
                   aria-label="Open menu"

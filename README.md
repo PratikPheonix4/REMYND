@@ -1,6 +1,6 @@
-# GymRemind — Gym Portfolio Site
+# REMYND — Gym Portfolio Site
 
-Static portfolio site for **GymRemind**, an automatic WhatsApp membership renewal reminder service for gyms.
+Static portfolio site for **REMYND**, an automatic WhatsApp membership renewal reminder service for gyms.
 
 - Members scan a QR card and fill a Google Form → details land in the gym's Google Sheet
 - A daily n8n workflow sends WhatsApp reminders before each plan expires

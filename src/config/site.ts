@@ -1,12 +1,12 @@
 /* ==========================================================================
-   GymRemind — single source of truth for all copy, prices and contact.
+   REMYND — single source of truth for all copy, prices and contact.
    Edit here to change anything that appears on the site.
    ========================================================================== */
 
-export const WHATSAPP_LINK = 'https://wa.me/91XXXXXXXXXX'; // placeholder constant
+export const WHATSAPP_LINK = 'https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20REMYND%20demo%20for%20my%20gym.'; // placeholder constant with prefilled demo message
 
 export const site = {
-  name: 'GymRemind',
+  name: 'REMYND',
   tagline: 'Automatic WhatsApp renewal reminders for gyms',
 
   // ---------- Hero ----------
@@ -145,6 +145,6 @@ export const site = {
 /* Build-time warning: placeholder reviews must be swapped out before launch. */
 if (site.reviews.some((review) => review.isSample)) {
   console.warn(
-    '[GymRemind] Sample reviews detected — replace src/data/reviews.ts with real reviews before launch.'
+    '[REMYND] Sample reviews detected — replace src/data/reviews.ts with real reviews before launch.'
   );
 }

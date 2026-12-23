@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#ffffff" />
+  <text x="120" y="300" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="110" font-weight="800" letter-spacing="-0.04em" fill="#111010">REMYND</text>
+  <rect x="120" y="342" width="96" height="10" rx="5" fill="#1b7a46" />
+  <text x="120" y="400" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="36" font-weight="400" letter-spacing="-0.01em" fill="#666565">Automatic WhatsApp renewal reminders for gyms.</text>
+  <text x="120" y="444" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="400" fill="#999898">Members scan a QR card — you get a nudge before each plan expires.</text>
+</svg>

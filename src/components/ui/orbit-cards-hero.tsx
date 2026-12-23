@@ -198,7 +198,7 @@ export interface OrbitHeroProps {
 
 // SITE CHANGE: all copy below is sourced from src/config/site.ts in App.tsx; neutral defaults keep the component usable standalone.
 export function OrbitHero({
-  brand = "GymRemind",
+  brand = "REMYND",
   tagline = "",
   titleLine1 = "Never lose a",
   titleLine2 = "a renewing member.",
