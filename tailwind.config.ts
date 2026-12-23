@@ -13,8 +13,9 @@ export default {
         softgrey: '#8b8a87',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Newsreader', 'serif'],
+        sans: ['var(--font-sans)'],
+        display: ['var(--font-display)'],
+        serif: ['var(--font-serif)'],
       },
       borderRadius: {
         pill: '9999px',
