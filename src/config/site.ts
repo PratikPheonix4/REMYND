@@ -3,6 +3,8 @@
    Edit here to change anything that appears on the site.
    ========================================================================== */
 
+export const OWNER_NAME = 'Prateek Pati'; // SITE CHANGE: real owner name
+export const CONTACT_EMAIL = 'prateekgwip988@gmail.com'; // SITE CHANGE: real owner email
 export const WHATSAPP_LINK = 'https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20REMYND%20demo%20for%20my%20gym.'; // placeholder constant with prefilled demo message
 
 export const site = {
@@ -136,8 +138,8 @@ export const site = {
 
   // ---------- Contact ----------
   contact: {
-    name: '[Your name]',
-    email: '[Your name]@example.com',
+    name: OWNER_NAME,
+    email: CONTACT_EMAIL,
     whatsapp: WHATSAPP_LINK,
   },
 };

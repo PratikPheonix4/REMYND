@@ -37,7 +37,7 @@ src/
     HowItWorks.tsx    # 4 steps from site config
     OwnerApp.tsx      # Phone-frame mockup, 3 tabs, search, filters, mark-paid toggle
     Pricing.tsx       # 2 pricing packs + Meta WhatsApp charge note
-    Reviews.tsx       # 3 sample reviews (isSample: true, placeholder labels)
+    Reviews.tsx       # 3 sample reviews (isSample: true)
     FAQ.tsx           # Keyboard-usable accordion
     Contact.tsx       # WhatsApp button + email
   data/
@@ -79,7 +79,7 @@ Replaced the inline `HeroPlaceholder` in `src/App.tsx` with the real `OrbitHero`
 
 1. **WhatsApp number** — replace `91XXXXXXXXXX` in `src/config/site.ts` (`WHATSAPP_LINK` constant) with a real number.
 2. **Reviews** — all 3 reviews are samples (`isSample: true`). Replace `src/data/reviews.ts` with real reviews; remove `isSample` and the build-time warning will disappear.
-3. **Contact details** — replace `[Your name]` and `[Your name]@example.com` in `site.contact`.
+3. **Contact details** — set to Prateek Pati / prateekgwip988@gmail.com in `site.contact`.
 4. **Hero image** — `public/images/hero-man.webp` is added and referenced by the hero component (`src/components/ui/orbit-cards-hero.tsx`).
 5. **Owner app members** — the member list is fictional sample data; replace with real or clearly-labeled data.
 
@@ -90,7 +90,7 @@ Replaced the inline `HeroPlaceholder` in `src/App.tsx` with the real `OrbitHero`
 
 ## Notes
 
-- All reviews are fictional samples marked `isSample: true` with visible "Sample feedback, placeholder" labels — do not present as real testimonials.
+- All reviews are fictional samples marked `isSample: true` — do not present as real testimonials.
 - Prices are illustrative (Rs amounts for India); replace with real pricing before launch.
 - WhatsApp links use the placeholder `https://wa.me/91XXXXXXXXXX`.
 - `src/components/ui/orbit-cards-hero.tsx` is the real hero component; `src/App.tsx` renders it with copy from `src/config/site.ts`. The old `HeroPlaceholder` has been deleted.

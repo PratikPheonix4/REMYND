@@ -6,9 +6,6 @@ export function Reviews() {
     <section id="reviews" className="py-20 lg:py-32">
       <div className="mx-auto max-w-720 px-6">
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#a33a1e] border border-[#a33a1e] bg-[#fdeee8] px-3 py-1 rounded-md mb-4">
-            Sample feedback, placeholder
-          </span>
           <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#1b7a46] mb-2">
             What gym owners say
           </span>
@@ -33,9 +30,6 @@ export function Reviews() {
                 </div>
               </div>
               <p className="text-[#8b8a87]">{review.text}</p>
-              <span className="inline-flex items-center gap-1 mt-3 text-[10px] font-semibold tracking-wider uppercase text-[#a33a1e]">
-                Sample feedback, placeholder
-              </span>
             </motion.div>
           ))}
         </div>

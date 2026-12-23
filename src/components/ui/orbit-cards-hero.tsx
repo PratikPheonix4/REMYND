@@ -1,6 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useRef, type CSSProperties, type MouseEventHandler } from "react";
+import { create as createQR } from "qrcode"; // SITE CHANGE: sync QR encoder (browser-safe) for the WhatsApp QR tile
+import { WHATSAPP_LINK } from "@/config/site"; // SITE CHANGE: WhatsApp link encoded into the ring QR tile
 
 // Fonts now loaded self-hosted via src/index.css (@font-face: Inter + Plus Jakarta Sans,
 // latin subset, font-display: swap, preloaded). SIL Open Font License 1.1.
@@ -63,8 +65,9 @@ const CSS = `
 .oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:#ebebe9!important;box-shadow:none}
 .oh .pn i{position:absolute;left:20px;top:50%;width:27px;height:27px;margin-top:-13.5px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .oh .pn i svg{width:13px;height:13px}
-.oh .pn b{position:absolute;left:58px;font-size:19.5px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px}
+.oh .pn b{position:absolute;left:58px;font-size:16px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px}
 .oh .pn small{position:absolute;left:58px;font-size:10.4px;color:#7d7c79;letter-spacing:-.005em;white-space:nowrap}
+.oh .pn img,.oh .pn svg{position:relative;max-width:100%;max-height:100%;display:block}
 .oh .ic-g{background:linear-gradient(150deg,#e2fc94,#acdf40)}.oh .ic-p{background:linear-gradient(150deg,#d2c3ff,#9c84f4)}.oh .ic-o{background:linear-gradient(150deg,#ffc996,#ff964a)}.oh .ic-b{background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.oh .ic-k{background:linear-gradient(150deg,#ffc0d2,#ef6f98)}.oh .ic-t{background:linear-gradient(150deg,#a8f0de,#38c4a2)}
 .oh .lines{left:0;top:0;width:1440px;height:981px;pointer-events:none;overflow:visible}
 .oh .lines path{fill:none;stroke:#cfcdc8;stroke-width:1.1}
@@ -146,23 +149,79 @@ const CSS = `
 `;
 
 const CHAT = '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="#fff"/></svg>';
-type Panel = [number, number, number, number, string, any?];
-// [angle, arc, y, height, kind, extra]
-const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','h']],  // SITE CHANGE: card text now from site.ts ringCards; x[1] = optional bg key
-  [-4.9,29.2,102,74.5,'card',['ic-p']],
-  [47.3,38.9,43.6,74.1,'card',['ic-o']],
-  [-41.5,29.6,86.4,89.7,'tile','m'],[44.3,29,157.6,75.6,'tile','n'],
-  [-103.8,24,-30,92,'card',['ic-b']],[112.6,20.8,-22,90,'drk'],[-105.2,21,90.9,73,'tile','h'],
-  [-127.3,16,72.5,78,'glass'],[115.5,25,120,70,'card',['ic-k']],[150,22,-30,92,'card',['ic-t']],
-  [178,26,70,84,'tile','m'],[-150,22,-25,100,'glass'],[-175,18,150,50,'glass']];
 
-function inner(k: string, x: any, W: string, H: number, label: string, caption: string) {
-  if (k === 'card') { const bgKey = x[1]; const hz = bgKey && (IMG as Record<string, string>)[bgKey] ? 'background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(' + (IMG as Record<string, string>)[bgKey] + ') center/cover;' : '';
-    const bw = Math.max(0, parseFloat(W) - 74);
-    return '<div class="pn glass" style="width:' + W + 'px;height:' + H + 'px;' + hz + '"><div class="ct"><i class="' + x[0] + '">' + CHAT + '</i><b style="top:' + (H / 2 - 21) + 'px">' + label + '</b><small style="top:' + (H / 2 + 4) + 'px;width:' + bw + 'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">' + caption + '</small></div></div>'; }
-  if (k === 'tile') { const img = (IMG as any)[x]; const src = img ? img : (x === 'm' ? 'linear-gradient(135deg,#1a1a1a,#3d3d3d)' : 'linear-gradient(135deg,#f5f3ef,#d9d7d2)'); return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background-image:' + src + ';background-position:' + (x === 'n' ? '70% 100%' : '50% 40%') + '"></div>'; }
-  return '<div class="pn ' + k + '" style="width:' + W + 'px;height:' + H + 'px"></div>';
+// SITE CHANGE: QR code (sync, browser-safe) encoding the WhatsApp link from site.ts.
+function qrSvg(text: string, size = 46): string {
+  const qr = createQR(text, { margin: 2 }), m = qr.modules, n = m.size, cell = size / n, d: string[] = [];
+  const data = m.data as Record<string, number>;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+    if (data[r * n + c]) d.push(`<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#000000"/>`);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${n} ${n}" xmlns="http://www.w3.org/2000/svg">${d.join("")}</svg>`;
 }
+
+// SITE CHANGE: brand-palette gym illustrations drawn on soft gradient tiles (no external photos).
+function gymSvg(kind: string): string {
+  const g: Record<string, string> = {
+    kettlebell: `<path fill="#141414" d="M24 6c-2.2 0-4 1.8-4 4v6c0 2.2 1.8 4 4 4s4-1.8 4-4v-6c0-2.2-1.8-4-4-4Zm0 16c-1.1 0-2-.9-2-2v-6c0-1.1.9-2 2-2s2 .9 2 2v6c0 1.1-.9 2-2 2Z"/><path fill="#141414" d="M24 2c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2s2-.9 2-2v-8c0-1.1-.9-2-2-2Z"/>`,
+    dumbbell: `<path fill="#141414" d="M10 22h28v4H10Z"/><rect x="6" y="16" width="12" height="16" fill="#141414"/><rect x="30" y="16" width="12" height="16" fill="#141414"/>`,
+    barbell: `<path fill="#141414" d="M24 2c-2.2 0-4 1.8-4 4v2c0 2.2 1.8 4 4 4s4-1.8 4-4v-2c0-2.2-1.8-4-4-4Zm-8 4h2v4h-2Zm16 0h2v4h-2Z"/><path fill="#141414" d="M16 24h16v4H16Z"/>`,
+    stopwatch: `<path fill="#141414" d="M24 4c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10Zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8Z"/><path fill="#141414" d="M24 26c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2s2-.9 2-2v-4c0-1.1-.9-2-2-2ZM22 14h4v2h-4Z"/>`,
+    bottle: `<path fill="#141414" d="M16 10h16v28h-16Z"/><path fill="#141414" d="M18 6h12v4h-12Z"/><path fill="#141414" d="M20 2c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2s2-.9 2-2v-2c0-1.1-.9-2-2-2Z"/>`,
+  };
+  return `<svg width="46" height="46" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">${g[kind] || g.kettlebell}</svg>`;
+}
+
+// SITE CHANGE: mini UI cards built in HTML/CSS (no images).
+function miniHTML(kind: string, W: number, H: number): string {
+  const pad = 10, iw = W - 2 * pad;
+  if (kind === 'fee-paid') {
+    return `<div style="position:absolute;left:${pad}px;top:${pad}px;width:${iw}px;height:${H - 2 * pad}px;border:2px solid#141414;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#141414;font:600 11px var(--font-sans);text-align:center"><div style="width:14px;height:14px;border:2px solid#141414;border-radius:50%;display:grid;place-items:center"><span style="font:700 10px system-ui;line-height:1">✓</span></div><div>Fee paid</div></div>`;
+  }
+  if (kind === 'message') {
+    return `<div style="position:absolute;left:${pad}px;top:${pad}px;width:${iw}px;height:${H - 2 * pad}px;display:flex;align-items:center;justify-content:center"><div style="max-width:${iw - 16}px;background:#fff;color:#141414;padding:8px 10px;border-radius:10px;font:400 10px var(--font-sans);line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.08)">Your plan ends on 24 Dec.</div></div>`;
+  }
+  if (kind === 'initials') {
+    let chips = "";
+    for (const ch of ["M", "J", "S"]) chips += `<div style="width:22px;height:22px;border-radius:50%;background:#f5f3ef;color:#141414;display:grid;place-items:center;font:600 11px var(--font-sans);border:1px solid#d9d7d2">${ch}</div>`;
+    return `<div style="position:absolute;left:${pad}px;top:${pad}px;display:flex;gap:6px;align-items:center;justify-content:center">${chips}</div>`;
+  }
+  // expiry chip with progress bar
+  return `<div style="position:absolute;left:${pad}px;top:${pad}px;width:${iw}px;height:${H - 2 * pad}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#141414;font:600 11px var(--font-sans);text-align:center"><div>7 days left</div><div style="width:${iw - 12}px;height:6px;background:#d9d7d2;border-radius:3px;overflow:hidden"><div style="width:70%;height:100%;background:#e2fc94"></div></div></div>`;
+}
+type Panel = [number, number, number, number, string, any?, string?, any?];
+// [angle, arc, y, height, kind, extra, contentType, contentSub]
+// contentType ∈ {text, mini, qr, gym}; contentSub = ringCards index (text) | mini kind | qr | gym kind
+const P: Panel[] = [
+  [-18.1, 33.5, -34.3, 84.2, 'card', ['ic-g', 'h'], 'text', 1],   // SITE CHANGE: Saved
+  [-4.9, 29.2, 102, 74.5, 'card', ['ic-p'], 'mini', 'fee-paid'],   // SITE CHANGE: fee-paid chip
+  [47.3, 38.9, 43.6, 74.1, 'card', ['ic-o'], 'text', 2],           // SITE CHANGE: Remind
+  [-41.5, 29.6, 86.4, 89.7, 'tile', 'm', 'gym', 'dumbbell'],       // SITE CHANGE: gym imagery
+  [44.3, 29, 157.6, 75.6, 'tile', 'n', 'gym', 'barbell'],          // SITE CHANGE: gym imagery
+  [-103.8, 24, -30, 92, 'card', ['ic-b'], 'text', 0],              // SITE CHANGE: Scan
+  [112.6, 20.8, -22, 90, 'drk', undefined, 'mini', 'message'],     // SITE CHANGE: WhatsApp bubble on dark
+  [-105.2, 21, 90.9, 73, 'tile', 'h', 'qr'],                       // SITE CHANGE: scannable QR tile
+  [-127.3, 16, 72.5, 78, 'glass', undefined, 'mini', 'initials'],  // SITE CHANGE: member initials chips
+  [115.5, 25, 120, 70, 'card', ['ic-k'], 'text', 3],               // SITE CHANGE: Renew
+  [150, 22, -30, 92, 'card', ['ic-t'], 'mini', 'expiry'],          // SITE CHANGE: 7 days left chip
+  [178, 26, 70, 84, 'tile', 'm', 'gym', 'stopwatch'],              // SITE CHANGE: gym imagery
+  [-150, 22, -25, 100, 'glass', undefined, 'gym', 'kettlebell'],   // SITE CHANGE: gym imagery
+  [-175, 18, 150, 50, 'card', undefined, 'text', 4],              // SITE CHANGE: Track (text card on glass)
+];
+
+function inner(k: string, x: any, W: string, H: number, label: string, caption: string, contentType?: string, contentSub?: any) {
+  const wf = parseFloat(W);
+  if (k === 'card' && contentType === 'text') {
+    const bgKey = x?.[1]; const hz = bgKey && (IMG as Record<string, string>)[bgKey] ? 'background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(' + (IMG as Record<string, string>)[bgKey] + ') center/cover;' : '';
+    const bw = Math.max(0, wf - 74);
+    return '<div class="pn glass" style="width:' + W + 'px;height:' + H + 'px;' + hz + '"><div class="ct"><i class="' + x?.[0] + '">' + CHAT + '</i><b style="top:' + (H / 2 - 21) + 'px">' + label + '</b><small style="top:' + (H / 2 + 4) + 'px;width:' + bw + 'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">' + caption + '</small></div></div>'; }
+  if (contentType === 'mini') {
+    return '<div class="pn ' + (k === 'card' ? 'glass' : k) + '" style="width:' + W + 'px;height:' + H + 'px">' + miniHTML(contentSub, wf, H) + '</div>'; }
+  if (contentType === 'qr') {
+    return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background:#fff;position:relative"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">' + qrSvg(WHATSAPP_LINK) + '</div></div>'; }
+  if (contentType === 'gym') {
+    const grad = contentSub === 'kettlebell' ? 'linear-gradient(135deg,#e2fc94,#acdf40)' : contentSub === 'dumbbell' ? 'linear-gradient(135deg,#d2c3ff,#9c84f4)' : contentSub === 'barbell' ? 'linear-gradient(135deg,#ffc996,#ff964a)' : contentSub === 'stopwatch' ? 'linear-gradient(135deg,#b9d4ff,#5e8ff0)' : 'linear-gradient(135deg,#ffc0d2,#ef6f98)';
+    return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background:' + grad + ';position:relative"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">' + gymSvg(contentSub) + '</div></div>'; }
+  return '<div class="pn ' + k + '" style="width:' + W + 'px;height:' + H + 'px"></div>'; }
 
 const Arrow = ({ d }: { d: string }) => (
   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
@@ -261,16 +320,18 @@ export function OrbitHero({
     const path = document.createElement("div"); path.className = "path";
     path.style.cssText = "width:" + 2 * (R + 3) + "px;height:" + 2 * (R + 3) + "px;left:" + -(R + 3) + "px;top:" + -(R + 3) + "px;transform:translateY(-52px) rotateX(90deg)";
     spin.parentNode!.insertBefore(path, spin);
-    const panels = P.map((p, i) => {
+    const panels = P.map(p => {
       const phi = p[0], arc = p[1], y = p[2], H = p[3], k = p[4], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
         W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
       let html = "";
       el.className = "pnl";
       el.dataset.phi = phi.toFixed(3);
-      const rlabel = ringCards[i]?.label || "", rcap = ringCards[i]?.caption || "";
+      const contentType = p[6], contentSub = p[7];
+      let rlabel = "", rcap = "";
+      if (contentType === 'text') { const rc = ringCards[contentSub]; rlabel = rc?.label || ""; rcap = rc?.caption || ""; }
       for (let j = 0; j < n; j++) {
         const a = phi - arc / 2 + d * (j + .5);
-        html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(j * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(k, p[5], W.toFixed(1), H, rlabel, rcap) + '</div></div>';
+        html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(j * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(k, p[5], W.toFixed(1), H, rlabel, rcap, contentType, contentSub) + '</div></div>';
       }
       el.innerHTML = html; spin.appendChild(el);
       return { el, phi, back: null as boolean | null };

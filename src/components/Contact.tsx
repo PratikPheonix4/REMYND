@@ -24,7 +24,7 @@ export function Contact() {
           </Button>
           <p className="text-sm text-[#8b8a87]">
             {site.contact.name} ·{' '}
-            <a href={`mailto:${site.contact.email}`} className="underline">
+            <a href={`mailto:${site.contact.email}?subject=REMYND%20demo%20request`} className="underline">
               {site.contact.email}
             </a>
           </p>
