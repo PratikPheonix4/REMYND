@@ -33,12 +33,12 @@ export const site = {
 
   // ---------- Hero ring cards ----------
   ringCards: [
-    { label: 'Scan', caption: 'Members join by QR code' },
-    { label: 'Saved', caption: 'Plans live in your sheet' },
-    { label: 'Remind', caption: 'WhatsApp nudge before expiry' },
-    { label: 'Renew', caption: 'One-tap renewal link' },
-    { label: 'Track', caption: 'See who is expiring' },
-    { label: 'Paid', caption: 'Mark paid in one tap' },
+    { label: 'Scan', caption: 'Sign up via QR code' },
+    { label: 'Saved', caption: 'Plans in your sheet' },
+    { label: 'Remind', caption: 'WhatsApp nudge at expiry' },
+    { label: 'Renew', caption: 'Renew plan' },
+    { label: 'Track', caption: 'Expiring soon' },
+    { label: 'Paid', caption: 'Mark paid' },
   ],
 
   // ---------- Hero floating cards ----------

@@ -148,18 +148,19 @@ const CSS = `
 const CHAT = '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="#fff"/></svg>';
 type Panel = [number, number, number, number, string, any?];
 // [angle, arc, y, height, kind, extra]
-const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','Focus','Deep work, bigger results.','h']],
-  [-4.9,29.2,102,74.5,'card',['ic-p','Ideas','Capture everything.']],
-  [47.3,38.9,43.6,74.1,'card',['ic-o','Plan','Turn ideas into action.']],
+const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','h']],  // SITE CHANGE: card text now from site.ts ringCards; x[1] = optional bg key
+  [-4.9,29.2,102,74.5,'card',['ic-p']],
+  [47.3,38.9,43.6,74.1,'card',['ic-o']],
   [-41.5,29.6,86.4,89.7,'tile','m'],[44.3,29,157.6,75.6,'tile','n'],
-  [-103.8,24,-30,92,'card',['ic-b','Notes','Jot it down.']],[112.6,20.8,-22,90,'drk'],[-105.2,21,90.9,73,'tile','h'],
-  [-127.3,16,72.5,78,'glass'],[115.5,25,120,70,'card',['ic-k','Goals','Track progress.']],[150,22,-30,92,'card',['ic-t','Calm','Breathe, reset.']],
+  [-103.8,24,-30,92,'card',['ic-b']],[112.6,20.8,-22,90,'drk'],[-105.2,21,90.9,73,'tile','h'],
+  [-127.3,16,72.5,78,'glass'],[115.5,25,120,70,'card',['ic-k']],[150,22,-30,92,'card',['ic-t']],
   [178,26,70,84,'tile','m'],[-150,22,-25,100,'glass'],[-175,18,150,50,'glass']];
 
-function inner(k: string, x: any, W: string, H: number) {
-  if (k === 'card') { const hz = x[3] ? 'background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(' + IMG.h + ') center/cover;' : '';
-    return '<div class="pn glass" style="width:' + W + 'px;height:' + H + 'px;' + hz + '"><div class="ct"><i class="' + x[0] + '">' + CHAT + '</i><b style="top:' + (H / 2 - 21) + 'px">' + x[1] + '</b><small style="top:' + (H / 2 + 4) + 'px">' + x[2] + '</small></div></div>'; }
-  if (k === 'tile') return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background-image:url(' + (IMG as any)[x] + ');background-position:' + (x === 'n' ? '70% 100%' : '50% 40%') + '"></div>';
+function inner(k: string, x: any, W: string, H: number, label: string, caption: string) {
+  if (k === 'card') { const bgKey = x[1]; const hz = bgKey && (IMG as Record<string, string>)[bgKey] ? 'background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(' + (IMG as Record<string, string>)[bgKey] + ') center/cover;' : '';
+    const bw = Math.max(0, parseFloat(W) - 74);
+    return '<div class="pn glass" style="width:' + W + 'px;height:' + H + 'px;' + hz + '"><div class="ct"><i class="' + x[0] + '">' + CHAT + '</i><b style="top:' + (H / 2 - 21) + 'px">' + label + '</b><small style="top:' + (H / 2 + 4) + 'px;width:' + bw + 'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">' + caption + '</small></div></div>'; }
+  if (k === 'tile') { const img = (IMG as any)[x]; const src = img ? img : (x === 'm' ? 'linear-gradient(135deg,#1a1a1a,#3d3d3d)' : 'linear-gradient(135deg,#f5f3ef,#d9d7d2)'); return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background-image:' + src + ';background-position:' + (x === 'n' ? '70% 100%' : '50% 40%') + '"></div>'; }
   return '<div class="pn ' + k + '" style="width:' + W + 'px;height:' + H + 'px"></div>';
 }
 
@@ -265,20 +266,14 @@ export function OrbitHero({
         W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
       let html = "";
       el.className = "pnl";
-      for (let i = 0; i < n; i++) {
-        const a = phi - arc / 2 + d * (i + .5);
-        html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(i * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(k, p[5], W.toFixed(1), H) + '</div></div>';
+      el.dataset.phi = phi.toFixed(3);
+      const rlabel = ringCards[i]?.label || "", rcap = ringCards[i]?.caption || "";
+      for (let j = 0; j < n; j++) {
+        const a = phi - arc / 2 + d * (j + .5);
+        html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(j * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(k, p[5], W.toFixed(1), H, rlabel, rcap) + '</div></div>';
       }
       el.innerHTML = html; spin.appendChild(el);
-      const rlabel = ringCards[i]?.label, rcap = ringCards[i]?.caption;
-      const tag = rlabel ? (() => {
-        const d = document.createElement("div"); d.className = "ring-tag";
-        d.textContent = rlabel;
-        if (rcap) { const s = document.createElement("span"); s.style.cssText = "opacity:.65;font-size:9px"; s.textContent = rcap; d.appendChild(document.createElement("br")); d.appendChild(s); }
-        d.style.cssText = "position:absolute;left:" + (R + 3) + "px;top:" + y + "px;transform:translate(-50%,-50%) rotateY(" + phi.toFixed(3) + "deg) translateZ(" + (R - 2) + "px);font:700 11px/1.2 system-ui,sans-serif;color:#fff;pointer-events:none;backface-visibility:hidden;white-space:nowrap;text-shadow:0 0 10px rgba(0,0,0,.55)";
-        spin.appendChild(d); return d;
-      })() : null;
-      return { el, phi, back: null as boolean | null, tag };
+      return { el, phi, back: null as boolean | null };
     });
     const place = (a: number) => {
       spin.style.transform = "rotateY(" + a.toFixed(2) + "deg)";

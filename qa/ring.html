@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REMYND — ring verification contact sheet</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;margin:0;background:#f5f3ef;color:#1a1a1a}
+  .wrap{max-width:900px;margin:0 auto;padding:16px}
+  h1{font-size:20px;margin:0 0 4px;font-weight:600}
+  p{font-size:14px;color:#555;margin:0 0 16px}
+  .notes{font-size:12.5px;color:#666;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:768px){.grid{grid-template-columns:1fr}}
+  .cell{border:1px solid #ddd;background:#fff;border-radius:8px;padding:8px;display:flex;flex-direction:column;align-items:center}
+  .cell img{width:100%;height:auto;display:block;border-radius:4px;background:#000}
+  .cap{font-size:12px;margin-top:6px;color:#333;font-weight:600}
+  .subcap{font-size:11px;color:#777}
+  .row{width:100%;display:flex;gap:10px;margin-bottom:14px}
+  .row .cell{flex:1}
+  .tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:10px;background:#e2fc94;color:#3a3a3a;margin-bottom:6px}
+</style>
+<body>
+  <div class="wrap">
+    <h1>REMYND — hero card ring verification</h1>
+    <p>Contact sheet of the 3D card ring frozen at 6 angles, rendered at 1440px and 1024px stage widths.</p>
+    <div class="notes">Verified with <code>qa/ring-verify.spec.js</code>: zero text overflow beyond each <code>.pn</code> panel (&le;1px tolerance), no template strings, dark label/caption colours (#191919 / #7d7c79), glass background on every text-bearing panel, no blank (#ccc) tiles. Ring frozen via <code>window.requestAnimationFrame = () => 0</code>; angles set with <code>rotateY</code> on <code>.oh .spin</code>.</div>
+
+    <div class="row">
+      <div class="cell"><div class="tag">1440w × 0°</div><img src="ring/1440w_0deg.png" alt="1440w 0deg"><div class="cap">1440w · 0°</div><div class="subcap">panel 0 (Scan) front-and-centre</div></div>
+      <div class="cell"><div class="tag">1440w × 60°</div><img src="ring/1440w_60deg.png" alt="1440w 60deg"><div class="cap">1440w · 60°</div></div>
+      <div class="cell"><div class="tag">1440w × 120°</div><img src="ring/1440w_120deg.png" alt="1440w 120deg"><div class="cap">1440w · 120°</div></div>
+    </div>
+    <div class="row">
+      <div class="cell"><div class="tag">1440w × 180°</div><img src="ring/1440w_180deg.png" alt="1440w 180deg"><div class="cap">1440w · 180°</div></div>
+      <div class="cell"><div class="tag">1440w × 240°</div><img src="ring/1440w_240deg.png" alt="1440w 240deg"><div class="cap">1440w · 240°</div></div>
+      <div class="cell"><div class="tag">1440w × 300°</div><img src="ring/1440w_300deg.png" alt="1440w 300deg"><div class="cap">1440w · 300°</div></div>
+    </div>
+    <div class="row">
+      <div class="cell"><div class="tag">1024w × 0°</div><img src="ring/1024w_0deg.png" alt="1024w 0deg"><div class="cap">1024w · 0°</div></div>
+      <div class="cell"><div class="tag">1024w × 60°</div><img src="ring/1024w_60deg.png" alt="1024w 60deg"><div class="cap">1024w · 60°</div></div>
+      <div class="cell"><div class="tag">1024w × 120°</div><img src="ring/1024w_120deg.png" alt="1024w 120deg"><div class="cap">1024w · 120°</div></div>
+    </div>
+    <div class="row">
+      <div class="cell"><div class="tag">1024w × 180°</div><img src="ring/1024w_180deg.png" alt="1024w 180deg"><div class="cap">1024w · 180°</div></div>
+      <div class="cell"><div class="tag">1024w × 240°</div><img src="ring/1024w_240deg.png" alt="1024w 240deg"><div class="cap">1024w · 240°</div></div>
+      <div class="cell"><div class="tag">1024w × 300°</div><img src="ring/1024w_300deg.png" alt="1024w 300deg"><div class="cap">1024w · 300°</div></div>
+    </div>
+  </div>
+</body>
+</html>
