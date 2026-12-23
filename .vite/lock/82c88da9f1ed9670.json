@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/prate/gym-portfolio",
+  "configFile": null,
+  "mode": "development",
+  "pid": 13644,
+  "startTime": "win32:639336150122865367",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
