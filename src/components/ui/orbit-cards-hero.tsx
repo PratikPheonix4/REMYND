@@ -51,7 +51,7 @@ const CSS = `
 .oh .scene{left:0;top:0;width:1440px;height:981px;perspective:1980px;-webkit-perspective:1980px;perspective-origin:907px 747px;-webkit-perspective-origin:907px 747px;pointer-events:none} // SITE CHANGE: -webkit-perspective for WebKit 3D depth sorting
 .oh .world{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .oh .man{position:absolute;left:359px;top:462px;width:720px;height:537px;max-width:none;transform:translateZ(0)}
-.oh .ringwrap{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.oh .ringback,.oh .ringfront{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d} // SITE CHANGE: two ring layers share one perspective chain, flank the head
 .oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg);-webkit-transform:rotateX(15.7deg) rotateZ(-2.8deg)}
 .oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .oh .path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(30,30,30,.15);clip-path:inset(0 0 50% 0)}
@@ -129,7 +129,7 @@ const CSS = `
 .oh .go{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .78s both}
 .oh .watch{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .86s both}
 .oh .man{animation:oh-head 1.5s cubic-bezier(.2,.8,.2,1) .45s both}
-.oh .ringwrap{animation:oh-ringin 1.8s cubic-bezier(.2,.8,.2,1) .7s both}
+.oh .ringback,.oh .ringfront{animation:oh-ringin 1.8s cubic-bezier(.2,.8,.2,1) .7s both}
 .oh .st,.oh .path{animation:oh-facein 1.2s ease .9s both}
 .oh .cardL{animation:oh-popL 1.1s cubic-bezier(.2,1.25,.35,1) 1.05s both}
 .oh .cardR{animation:oh-popR 1.1s cubic-bezier(.2,1.25,.35,1) 1.2s both}
@@ -288,7 +288,8 @@ export function OrbitHero({
   className,
 }: OrbitHeroProps) {
   const root = useRef<HTMLElement>(null);
-  const spinRef = useRef<HTMLDivElement>(null);
+  const spinBackRef = useRef<HTMLDivElement>(null);
+  const spinFrontRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const badgeText = (tagline || brand).toUpperCase();
 
@@ -311,18 +312,23 @@ export function OrbitHero({
 
   // A ring of curved glass panels around the head. Each panel is cut into thin vertical strips placed on a
   // cylinder (R), so it bends. The ring is tilted (pitch/roll on .orb) and seen from below.
+  // WebKit does not depth-sort the nested preserve-3d planes against the head image, so the ring is
+  // rendered as TWO layers that share one perspective/transform chain: a back layer placed before the
+  // head in the DOM and a front layer after it. Each strip moves into the back or front layer according
+  // to whether its own angle faces away from or towards the viewer, and is re-parented only when it
+  // crosses the side. Back-facing strips are completely hidden (.bk) so nothing is ever drawn mirrored.
   useLayoutEffect(() => {
-    const rootEl = root.current!, spin = spinRef.current!;
+    const rootEl = root.current!, spinBack = spinBackRef.current!, spinFront = spinFrontRef.current!;
     const qs = new URLSearchParams(location.search);
-    const angleParam = qs.get('angle'); // SITE CHANGE: ?angle=N freezes the ring at N degrees (implies ?still) for WebKit regression screenshots
+    const angleParam = qs.get('angle'); // SITE CHANGE: ?angle=N freezes the ring at N degrees (implies ?still)
     const still = navigator.webdriver || /[?&]still/.test(location.search) || angleParam !== null;
     if (still) rootEl.classList.add("still");
     const R = 339, MAXSTEP = 3.4, SPEED = 360 / ringSeconds;
-    spin.innerHTML = "";
-    spin.parentNode!.querySelector(".path")?.remove();
+    spinBack.innerHTML = ""; spinFront.innerHTML = "";
+    [spinBack, spinFront].forEach((spin) => { spin.parentNode!.querySelector(".path")?.remove(); });
     const path = document.createElement("div"); path.className = "path";
     path.style.cssText = "width:" + 2 * (R + 3) + "px;height:" + 2 * (R + 3) + "px;left:" + -(R + 3) + "px;top:" + -(R + 3) + "px;transform:translateY(-52px) rotateX(90deg)";
-    spin.parentNode!.insertBefore(path, spin);
+    spinFront.parentNode!.insertBefore(path, spinFront);
     const panels = P.map(p => {
       const phi = p[0], arc = p[1], y = p[2], H = p[3], k = p[4], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
         W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
@@ -336,23 +342,32 @@ export function OrbitHero({
         const a = phi - arc / 2 + d * (j + .5);
         html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(j * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(k, p[5], W.toFixed(1), H, rlabel, rcap, contentType, contentSub) + '</div></div>';
       }
-      el.innerHTML = html; spin.appendChild(el);
+      el.innerHTML = html;
       return { el, phi, back: null as boolean | null };
     });
+    const attach = (p: { el: HTMLElement; back: boolean | null }, back: boolean) => {
+      const target = back ? spinBack : spinFront;
+      if (p.el.parentNode !== target) target.appendChild(p.el);
+    };
     const place = (a: number) => {
-      spin.style.transform = "rotateY(" + a.toFixed(2) + "deg)";
-      panels.forEach((p) => { const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02; if (b !== p.back) { p.back = b; p.el.classList.toggle("bk", b); } });
+      spinBack.style.transform = "rotateY(" + a.toFixed(2) + "deg)";
+      spinFront.style.transform = "rotateY(" + a.toFixed(2) + "deg)";
+      panels.forEach((p) => {
+        const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02;
+        if (b !== p.back) { p.back = b; attach(p, b); }
+        p.el.classList.toggle("bk", b);
+      });
     };
     place(0);
     if (angleParam !== null) {
       place(parseFloat(angleParam));
-      return () => path.remove();
+      return () => { path.remove(); };
     }
     const onVis = () => { pausedRef.current = document.hidden; };
     document.addEventListener("visibilitychange", onVis);
     const io = new IntersectionObserver((es) => { pausedRef.current = !es[0].isIntersecting; }, { threshold: 0 });
     io.observe(rootEl);
-    if (rootEl.classList.contains("still")) return () => path.remove();
+    if (rootEl.classList.contains("still")) return () => { path.remove(); };
     let raf = 0;
     const t0 = performance.now();
     const f = (now: number) => {
@@ -421,8 +436,9 @@ export function OrbitHero({
           <path className="pulse r" d="M1216 548C1214 604 1176 646 1016 662" />
         </svg>
         <div className="abs scene"><div className="world">
+          <div className="ringback"><div className="orb"><div className="spin" ref={spinBackRef} /></div></div>
           <img className="man" src="/images/hero-man.webp" alt="Members join by scanning a QR card" />
-          <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
+          <div className="ringfront"><div className="orb"><div className="spin" ref={spinFrontRef} /></div></div>
         </div></div>
 
         <div className="card cardL"><div className="float card" style={{ position: "absolute", inset: 0, boxShadow: "none", background: "transparent" }}>
