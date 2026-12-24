@@ -48,15 +48,15 @@ const CSS = `
 .oh .watch i svg{width:8px;height:8px;margin-left:1.5px}
 
 /* centre: the head in its orbit of cards */
-.oh .scene{left:0;top:0;width:1440px;height:981px;perspective:1980px;perspective-origin:907px 747px;pointer-events:none}
-.oh .world{position:absolute;inset:0;transform-style:preserve-3d}
+.oh .scene{left:0;top:0;width:1440px;height:981px;perspective:1980px;-webkit-perspective:1980px;perspective-origin:907px 747px;-webkit-perspective-origin:907px 747px;pointer-events:none} // SITE CHANGE: -webkit-perspective for WebKit 3D depth sorting
+.oh .world{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .oh .man{position:absolute;left:359px;top:462px;width:720px;height:537px;max-width:none;transform:translateZ(0)}
-.oh .ringwrap{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d}
-.oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg)}
-.oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.oh .ringwrap{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg);-webkit-transform:rotateX(15.7deg) rotateZ(-2.8deg)}
+.oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .oh .path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(30,30,30,.15);clip-path:inset(0 0 50% 0)}
 .oh .st{position:absolute;overflow:hidden;transition:opacity .5s}
-.oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden}
+.oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden} // SITE CHANGE: hide back faces in WebKit
 .oh .pn.glass{background:linear-gradient(100deg,#efefed,#f8f8f7 42%,#e3e3e1);box-shadow:inset 0 0 0 1px #fff,inset 0 -14px 24px rgba(0,0,0,.04)}
 .oh .pn.tile{background:#ccc center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
 .oh .pn.drk{background:linear-gradient(90deg,#2c2c2c,#8d8d8d 65%,#d9d9d7)}
@@ -313,7 +313,10 @@ export function OrbitHero({
   // cylinder (R), so it bends. The ring is tilted (pitch/roll on .orb) and seen from below.
   useLayoutEffect(() => {
     const rootEl = root.current!, spin = spinRef.current!;
-    if (navigator.webdriver || /[?&]still/.test(location.search)) rootEl.classList.add("still");
+    const qs = new URLSearchParams(location.search);
+    const angleParam = qs.get('angle'); // SITE CHANGE: ?angle=N freezes the ring at N degrees (implies ?still) for WebKit regression screenshots
+    const still = navigator.webdriver || /[?&]still/.test(location.search) || angleParam !== null;
+    if (still) rootEl.classList.add("still");
     const R = 339, MAXSTEP = 3.4, SPEED = 360 / ringSeconds;
     spin.innerHTML = "";
     spin.parentNode!.querySelector(".path")?.remove();
@@ -341,6 +344,10 @@ export function OrbitHero({
       panels.forEach((p) => { const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02; if (b !== p.back) { p.back = b; p.el.classList.toggle("bk", b); } });
     };
     place(0);
+    if (angleParam !== null) {
+      place(parseFloat(angleParam));
+      return () => path.remove();
+    }
     const onVis = () => { pausedRef.current = document.hidden; };
     document.addEventListener("visibilitychange", onVis);
     const io = new IntersectionObserver((es) => { pausedRef.current = !es[0].isIntersecting; }, { threshold: 0 });
