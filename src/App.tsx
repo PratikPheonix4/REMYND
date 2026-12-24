@@ -6,7 +6,6 @@ import { OrbitHero } from '@/components/ui/orbit-cards-hero'
 import { HowItWorks } from './components/HowItWorks'
 import { OwnerApp } from './components/OwnerApp'
 import { Pricing } from './components/Pricing'
-import { Reviews } from './components/Reviews'
 import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
 
@@ -14,7 +13,6 @@ const sections = [
   { id: 'how-it-works', Component: HowItWorks },
   { id: 'owner-app', Component: OwnerApp },
   { id: 'pricing', Component: Pricing },
-  { id: 'reviews', Component: Reviews },
   { id: 'faq', Component: FAQ },
   { id: 'contact', Component: Contact },
 ]

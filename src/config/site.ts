@@ -109,13 +109,6 @@ export const site = {
     ],
   },
 
-  // ---------- Reviews ----------
-  reviews: [
-    { name: 'Sample gym owner', place: 'Bhubaneswar', text: 'Members scan in seconds and the reminders arrive right on time.', isSample: true },
-    { name: 'Sample owner', place: 'Cuttack', text: 'It is simple to see who is expiring and mark who has paid.', isSample: true },
-    { name: 'Sample manager', place: 'Puri', text: 'The QR form saved us hours of chasing renewals by hand.', isSample: true },
-  ],
-
   // ---------- FAQ ----------
   faqs: [
     {
@@ -144,9 +137,3 @@ export const site = {
   },
 };
 
-/* Build-time warning: placeholder reviews must be swapped out before launch. */
-if (site.reviews.some((review) => review.isSample)) {
-  console.warn(
-    '[REMYND] Sample reviews detected — replace src/data/reviews.ts with real reviews before launch.'
-  );
-}

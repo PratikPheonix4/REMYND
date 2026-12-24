@@ -1,0 +1,2963 @@
+{
+ "0": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "-103.8",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "112.6",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "40": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "112.6",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-103.8",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "80": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "112.6",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-103.8",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "120": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "112.6",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-103.8",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "160": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "-18.1",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-103.8",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "112.6",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     206,
+     241,
+     117
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "200": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "-103.8",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "112.6",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "240": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "-103.8",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "112.6",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     186,
+     186,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "280": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "-103.8",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "112.6",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "320": {
+  "webkitMissing": 0,
+  "chromiumMissing": 0,
+  "bothOk": 14,
+  "details": [
+   {
+    "phi": "-103.8",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-105.2",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-127.3",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "178.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-150.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-175.0",
+    "layer": "ringback",
+    "hasBk": true,
+    "expFront": false,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-18.1",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-4.9",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "47.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "-41.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "44.3",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "112.6",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   },
+   {
+    "phi": "115.5",
+    "layer": "ringfront",
+    "hasBk": false,
+    "expFront": true,
+    "state": "bothOk",
+    "wk": [
+     189,
+     189,
+     189
+    ],
+    "ch": [
+     184,
+     184,
+     184
+    ],
+    "box": [
+     648,
+     612,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

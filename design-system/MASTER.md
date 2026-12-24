@@ -137,17 +137,16 @@ All copy lives in `src/config/site.ts` — edit there, not in components.
 | How it works | `site.howItWorks` | 4 steps, label + body each |
 | Owner app | `site.ownerApp` | 3 tabs, fictional members, mark-paid toggle |
 | Pricing | `site.pricing` | 2 packs, Meta charge note |
-| Reviews | `site.reviews` | All sample (`isSample: true`), replace before launch |
+| FAQ | `site.faqs` | Keyboard-usable accordion |
 | FAQ | `site.faqs` | Keyboard-usable accordion |
 | Contact | `site.contact` | WhatsApp button + email |
 
 ### Pre-launch replacements
 
 1. WhatsApp number: `91XXXXXXXXXX` → real number in `WHATSAPP_LINK`.
-2. Reviews: replace `src/data/reviews.ts` with real reviews, remove `isSample: true`.
-3. Contact: replace `[Your name]` / `[Your name]@example.com`.
-4. Hero image: `public/images/hero-man.webp` (already downloaded).
-5. Owner app members: replace fictional sample data.
+2. Contact: replace `[Your name]` / `[Your name]@example.com`.
+3. Hero image: `public/images/hero-man.webp` (already downloaded).
+4. Owner app members: replace fictional sample data.
 
 ---
 
