@@ -4,14 +4,14 @@ import { LazyMotion, domAnimation, MotionConfig, cubicBezier } from 'framer-moti
 import { site } from '@/config/site'
 import { OrbitHero } from '@/components/ui/orbit-cards-hero'
 import { HowItWorks } from './components/HowItWorks'
-import { OwnerApp } from './components/OwnerApp'
+import { OwnerPhone } from './components/OwnerPhone'
 import { Pricing } from './components/Pricing'
 import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
 
 const sections = [
   { id: 'how-it-works', Component: HowItWorks },
-  { id: 'owner-app', Component: OwnerApp },
+  { id: 'owner-app', Component: OwnerPhone },
   { id: 'pricing', Component: Pricing },
   { id: 'faq', Component: FAQ },
   { id: 'contact', Component: Contact },
@@ -21,7 +21,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
-        <div className="relative min-h-screen overflow-x-hidden">
+        <div className="relative min-h-screen overflow-x-clip">
           <a href="#how-it-works" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:p-2 focus:bg-nearblack focus:text-white focus:rounded">
             Skip to content
           </a>

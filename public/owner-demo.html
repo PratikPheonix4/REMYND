@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script>(function(){
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const Q=[{name:'Monthly - ₹1500',months:1,amount:1500},{name:'Quarterly - ₹4000',months:3,amount:4000},{name:'Yearly - ₹14000',months:12,amount:14000}];
+const mk=(i,name,plan,days,paid)=>{const q=Q.find(x=>x.name===plan);return{id:'M000'+i,name,phone:'91987654321'+(i-1),plan,months:q.months,amount:q.amount,paid,days}};
+let mem=[mk(1,'Asha Roy','Quarterly - ₹4000',20,true),mk(2,'Rahul Dey','Monthly - ₹1500',5,true),mk(3,'Meera Das','Monthly - ₹1500',1,false),mk(4,'Karan Patel','Yearly - ₹14000',60,true),mk(5,'Sneha Nair','Monthly - ₹1500',-3,false),mk(6,'Dev Menon','Quarterly - ₹4000',12,false)];
+let pend=[{id:'P1',name:'Kiran Das',phone:'919000000001',plan:'Monthly - ₹1500',status:'Flagged'},{id:'P2',name:'Mina Rao',phone:'919000000002',plan:'Quarterly - ₹4000',status:'Pending'}];
+let open=true;const E=m=>{throw new Error(m)};const fmt=m=>({...m,expiry:D(m.days)});
+const api={
+ getData:()=>({gym:'Sample Gym',today:D(0),plans:Q,members:mem.map(fmt),pending:pend.map(p=>({...p,amount:(Q.find(q=>q.name===p.plan)||Q[0]).amount}))}),
+ getAttendance:day=>{const t=day===D(0)||!day,w=[5,7,6,8,9,6,3],ids=t?[mem[0],mem[1],mem[4]]:[mem[1],mem[3]];
+  return{enabled:true,day:day||D(0),today:D(0),since:D(-3),enough:false,inactive:[],
+   week:w.map((n,i)=>({d:D(i-6),n:i===6&&t?3:n})),
+   present:ids.map((m,i)=>({id:m.id,name:m.name,phone:m.phone,time:['6:10 AM','7:05 AM','6:30 PM'][i],expired:m.days<0,expiry:D(m.days)})),
+   unknown:t?[{time:'6:45 PM',tail:'1119'}]:[]}},
+ act:(id,a)=>{if(a==='approve'||a==='reject'){const i=pend.findIndex(p=>p.id===id);if(i<0)E('Member not found. Refresh and try again.');const p=pend.splice(i,1)[0];
+   if(a==='approve'){const q=Q.find(x=>x.name===p.plan)||Q[0];mem.push({id:'M000'+(mem.length+1),name:p.name,phone:p.phone,plan:p.plan,months:q.months,amount:q.amount,paid:false,days:q.months*30})}return api.getData()}
+  const m=mem.find(x=>x.id===id);if(!m)E('Member not found. Refresh and try again.');
+  if(a==='paid')m.paid=true;else if(a==='renew'){if(!m.paid)E('Collect the pending fee first.');m.days=Math.max(m.days,0)+m.months*30;m.paid=false}else E('Unknown action.');return api.getData()},
+ addMember:p=>{const name=String(p.name||'').trim(),ten=String(p.phone||'').replace(/\D/g,'');
+  if(name.length<2)E("Enter the member's name.");if(!/^[6-9]\d{9}$/.test(ten))E('Enter a valid 10-digit mobile number.');
+  const q=Q.find(x=>x.name===p.plan);if(!q)E('Choose a plan.');if(!/^\d{4}-\d{2}-\d{2}$/.test(p.start||''))E('Choose a start date.');
+  if(mem.concat(pend).some(m=>m.phone==='91'+ten))E('This member already exists. Use Renew instead.');
+  const off=Math.round((Date.parse(p.start+'T00:00:00')-Date.parse(D(0)+'T00:00:00'))/864e5);
+  mem.push({id:'M000'+(mem.length+1),name,phone:'91'+ten,plan:q.name,months:q.months,amount:q.amount,paid:!!p.paid,days:off+q.months*30});return api.getData()},
+ getReg:()=>({known:true,open}),setReg:v=>{open=!!v;return{known:true,open}}};
+window.google={script:{get run(){let s,f;const o={withSuccessHandler(x){s=x;return o},withFailureHandler(x){f=x;return o}};
+ Object.keys(api).forEach(n=>o[n]=(...a)=>setTimeout(()=>{try{const r=JSON.parse(JSON.stringify(api[n](...a)));s&&s(r)}catch(e){f&&f(e)}},250+Math.random()*250));return o}}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;e.preventDefault();
+ toast(a.href.indexOf('wa.me')>-1?'Opens WhatsApp with the message already typed (demo)':'Starts a call (demo)',2600)},true);
+document.addEventListener('wheel',e=>{const s=document.scrollingElement,top=s.scrollTop<=0,bot=s.scrollTop+innerHeight>=s.scrollHeight-1;
+ if((e.deltaY<0&&top)||(e.deltaY>0&&bot)){try{parent.scrollBy(0,e.deltaY)}catch(x){}}},{passive:true});
+})();
+</script><title>REMYND owner app demo</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f3ef;--card:#fff;--ink:#14181f;--dim:#667085;--line:#e4e2dc;--brand:#14181f;--onbrand:#fff;--ok:#157f4f;--okbg:#e3f4ea;--warn:#a65b00;--warnbg:#fdf0d9;--bad:#bf2a2a;--badbg:#fbe4e4;--acc:#2f5bea}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:960px;margin:0 auto;padding:16px 16px 0}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:18px}.gym{color:var(--dim);font-size:13px}
+button,input,select{font:inherit;color:inherit}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer}
+.st b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.st span{color:var(--dim);font-size:13px}
+.st.on{outline:2px solid var(--acc)}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+input,select{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+#q{flex:1;min-width:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.tab{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
+.tab[aria-pressed=true]{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+#list{display:grid;gap:10px}@media(min-width:760px){#list{grid-template-columns:1fr 1fr}}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;animation:in .3s ease both}
+.row{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.mi{min-width:0;flex:1}.nm{font-weight:650;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px}
+.ok .pill{color:var(--ok);background:var(--okbg)}.soon .pill{color:var(--warn);background:var(--warnbg)}.bad .pill{color:var(--bad);background:var(--badbg)}
+.sub{color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;border-radius:3px;background:currentColor;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.ok .pg{color:var(--ok)}.soon .pg{color:var(--warn)}.bad .pg{color:var(--bad)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--dim)}
+.due{color:var(--warn);font-weight:600}.paid{color:var(--ok);font-weight:600}
+.acts{display:flex;gap:8px}
+.btn{flex:1;height:44px;padding:0 8px;border-radius:12px;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}.btn:disabled{opacity:.5;cursor:default}
+:is(.btn,.tab,.st,.ib,input,select,.fab):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));height:52px;padding:0 20px;border-radius:26px;border:0;background:var(--brand);color:var(--onbrand);font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5;animation:fade .2s}
+.ov[hidden]{display:none}
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow:auto}
+@media(min-width:600px){.ov{align-items:center}.sheet{border-radius:20px}}
+.sheet h2{margin:0 0 6px;font-size:18px}.sheet p{margin:0 0 14px;color:var(--dim)}
+.f{display:grid;gap:6px;margin-bottom:12px}.f label{font-size:13px;font-weight:600}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:10px}.ck input{height:20px;width:20px;margin:1px 0 0;flex:none}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);font-size:14px;z-index:6}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.msg{color:var(--dim);text-align:center;padding:24px 8px;margin:0}.msg:empty{display:none}
+.sk{height:150px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes sh{to{background-position:-200% 0}}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;margin-bottom:14px}.seg button{flex:1;height:38px;border:0;border-radius:10px;background:transparent;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.g{display:grid;gap:10px}@media(min-width:760px){.g{grid-template-columns:1fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}.panel h3{margin:0 0 8px;font-size:14px;color:var(--dim);font-weight:600}
+.wk{display:flex;gap:8px;align-items:flex-end}.wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;color:var(--dim)}.wk i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--acc);min-height:3px;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.rev{width:100%;height:44px;margin-bottom:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;color:var(--dim)}.rev.w{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.pr{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.pr .sub{white-space:normal}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{padding-top:48px;padding-bottom:130px}
+.sbar{position:fixed;top:0;left:0;right:0;height:48px;background:var(--bg);z-index:9;display:flex;align-items:center;justify-content:space-between;padding:8px 34px 0;font-size:15px;pointer-events:none}
+.fab{bottom:34px}.toast{bottom:104px}.sheet{padding-bottom:44px}
+</style></head><body>
+<div class="sbar" aria-hidden="true"><b>9:41</b><svg width="62" height="12" viewBox="0 0 62 12" style="stroke:none;fill:currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M27 3.5a8 8 0 0 1 11 0l-1.4 1.5a6 6 0 0 0-8.2 0zM29.6 6.6a4.3 4.3 0 0 1 5.8 0L32.5 10z"/><rect x="43" y="1" width="17" height="10" rx="3" style="fill:none;stroke:currentColor;stroke-width:1"/><rect x="44.5" y="2.5" width="12" height="7" rx="1.6"/></svg></div>
+<div class="wrap">
+<header class="top"><div><div class="logo">REMYND</div><div class="gym" id="gym">&nbsp;</div></div><button class="ib" id="rf" type="button" aria-label="Refresh members"></button></header>
+<div class="seg" role="group" aria-label="View"><button type="button" id="vm" aria-pressed="true">Members</button><button type="button" id="vt" aria-pressed="false">Attendance</button></div>
+<div id="mv"><button class="rev" id="rev" type="button"></button><section class="stats" id="stats" aria-label="Summary"></section>
+<div class="tools"><input id="q" type="search" placeholder="Search name or phone" aria-label="Search name or phone" autocomplete="off"><select id="so" aria-label="Sort members"><option value="soon">Soonest expiry</option><option value="name">Name A to Z</option><option value="new">Recently added</option></select></div>
+<nav class="tabs" id="tabs" aria-label="Filter members"></nav>
+<p id="msg" class="msg" role="status"></p>
+<main id="list"></main></div>
+<div id="tv" hidden></div>
+</div>
+<button class="fab" id="add" type="button"></button>
+<div id="ov" class="ov" hidden><div class="sheet" id="sh" role="dialog" aria-modal="true" aria-labelledby="st"><h2 id="st"></h2><div id="sb"></div></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const IC={refresh:'M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5',plus:'M12 5v14M5 12h14',check:'M20 6 9 17l-5-5',
+phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z',
+chat:'M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.4A8.4 8.4 0 1 1 21 11.5z',
+renew:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3'};
+function ico(n){const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',IC[n]);s.append(p);return s}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(label,icon,cls){const b=el('button','btn '+(cls||''));b.type='button';if(icon)b.append(ico(icon));b.append(document.createTextNode(label));return b}
+let D=null,tab='all',q='',sort='soon',busy=false,last=0,opener=null,tt=0;
+const T={all:()=>true,active:m=>m.days>=0,soon:m=>m.days>=0&&m.days<=7,expired:m=>m.days<0,unpaid:m=>!m.paid};
+const TL={all:'All',active:'Active',soon:'Expiring',expired:'Expired',unpaid:'Fee pending'};
+const SL={ok:'Active',soon:'Expiring',bad:'Expired'};
+const stat=m=>m.days<0?'bad':m.days<=7?'soon':'ok';
+const rupee=n=>'\u20B9'+Number(n).toLocaleString('en-IN');
+const plan1=p=>String(p).split(' - ')[0];
+const phoneFmt=p=>{const m=/^91(\d{5})(\d{5})$/.exec(p);return m?'+91 '+m[1]+' '+m[2]:p};
+const dateFmt=s=>new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const daysTxt=d=>d<0?'Expired '+(-d)+(d===-1?' day':' days')+' ago':d===0?'Expires today':d+(d===1?' day':' days')+' left';
+function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms||2400)}
+function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
+function waLink(m){const first=m.name.split(/\s+/)[0];const t='Hi '+first+', your '+D.gym+' membership '+(m.days<0?'ended':'ends')+' on '+dateFmt(m.expiry)+'. Please renew at the front desk.';return 'https://wa.me/'+m.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}
+function card(m){
+  const s=stat(m),c=el('article','mc '+s),top=el('div','row'),av=el('div','av',m.name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''));
+  av.style.background='hsl('+hue(m.name)+' 42% 40%)';
+  const mi=el('div','mi'),nm=el('div','nm',m.name);nm.append(el('span','pill',SL[s]));
+  mi.append(nm,el('div','sub',phoneFmt(m.phone)+' \u00B7 '+plan1(m.plan)));top.append(av,mi);
+  const pg=el('div','pg'),i=el('i');i.style.width=(m.days<0?0:Math.max(4,Math.min(100,m.days/(m.months*30.4)*100)))+'%';pg.append(i);
+  const meta=el('div','meta');meta.append(el('span',null,daysTxt(m.days)+' \u00B7 '+dateFmt(m.expiry)),el('span',m.paid?'paid':'due',m.paid?'Paid '+rupee(m.amount):rupee(m.amount)+' due'));
+  const acts=el('div','acts'),wa=el('a','btn'),call=el('a','btn');
+  wa.append(ico('chat'),document.createTextNode('WhatsApp'));wa.href=waLink(m);wa.rel='noopener noreferrer';
+  call.append(ico('phone'),document.createTextNode('Call'));call.href='tel:+'+m.phone.replace(/\D/g,'');call.target='_top';
+  const main=m.paid?btn('Renew','renew'):btn('Mark paid','check','p');main.onclick=()=>confirmAct(m,m.paid?'renew':'paid');
+  acts.append(wa,call,main);c.append(top,pg,meta,acts);return c}
+function render(){
+  const pn=D.pending||[],rv=$('#rev');rv.textContent=pn.length?pn.length+(pn.length===1?' sign-up is':' sign-ups are')+' waiting for approval':'Sign-ups: none waiting';rv.className='rev'+(pn.length?' w':'');rv.onclick=reviewSheet;
+  const ms=D.members,cnt=k=>ms.filter(T[k]).length;$('#gym').textContent=D.gym;
+  const due=ms.filter(T.unpaid).reduce((s,m)=>s+m.amount,0),st=$('#stats');st.replaceChildren();
+  [['active',cnt('active'),'Active members'],['soon',cnt('soon'),'Expiring in 7 days'],['expired',cnt('expired'),'Expired'],['unpaid',rupee(due),'Fees pending']].forEach(([k,v,l])=>{
+    const b=el('button','st'+(tab===k?' on':''));b.type='button';b.setAttribute('aria-pressed',tab===k);b.append(el('b',null,v),el('span',null,l));b.onclick=()=>{tab=tab===k?'all':k;render()};st.append(b)});
+  const tb=$('#tabs');tb.replaceChildren();
+  Object.keys(TL).forEach(k=>{const b=el('button','tab',TL[k]+' '+cnt(k));b.type='button';b.setAttribute('aria-pressed',tab===k);b.onclick=()=>{tab=k;render()};tb.append(b)});
+  const qq=q.trim().toLowerCase(),rows=ms.filter(m=>T[tab](m)&&(!qq||(m.name+' '+m.phone).toLowerCase().includes(qq)));
+  rows.sort({soon:(a,b)=>a.days-b.days,name:(a,b)=>a.name.localeCompare(b.name),new:(a,b)=>b.id.localeCompare(a.id)}[sort]);
+  const l=$('#list');l.replaceChildren(...rows.map(card));
+  $('#msg').textContent=rows.length?'':ms.length?'No members match this search or filter.':'No members yet. Tap \u201CAdd member\u201D or share your signup QR.'}
+function openSheet(title,sub,nodes){opener=document.activeElement;$('#st').textContent=title;const sb=$('#sb');sb.replaceChildren();if(sub)sb.append(el('p',null,sub));sb.append(...nodes);$('#ov').hidden=false;const f=sb.querySelector('input,select,button');if(f)f.focus()}
+function closeSheet(){$('#ov').hidden=true;if(opener&&opener.focus)opener.focus()}
+function confirmAct(m,a){
+  const paid=a==='paid',err=el('div','err'),row=el('div','acts'),no=btn('Cancel'),yes=btn(paid?'Mark as paid':'Renew plan',paid?'check':'renew','p');err.setAttribute('role','alert');no.onclick=closeSheet;
+  yes.onclick=()=>{if(busy)return;busy=true;yes.disabled=no.disabled=true;err.textContent='';
+    google.script.run.withSuccessHandler(d=>{D=d;busy=false;last=Date.now();closeSheet();render();toast(paid?'Marked as paid':'Plan renewed')})
+    .withFailureHandler(e=>{busy=false;yes.disabled=no.disabled=false;err.textContent=e.message||'Something went wrong. Try again.'}).act(m.id,a)};
+  row.append(no,yes);
+  openSheet(paid?'Mark fee as paid?':'Renew membership?',paid?m.name+' \u00B7 '+rupee(m.amount)+' ('+plan1(m.plan)+')':m.name+' \u00B7 new '+plan1(m.plan).toLowerCase()+' plan, '+rupee(m.amount)+'. It starts from today or the current expiry, whichever is later, and the fee shows as pending.',[err,row])}
+function reviewSheet(){
+  const body=el('div'),reg=el('div','sub','Checking registration form\u2026'),pb=btn('Pause registrations'),err=el('div','err'),list=el('div');err.setAttribute('role','alert');let open=null;
+  const draw=()=>{list.replaceChildren();const pn=D.pending||[];if(!pn.length)list.append(el('p','msg','No sign-ups waiting.'));
+    pn.forEach(p=>{const r=el('div','pr'),t=el('div','nm',p.name);if(p.status==='Flagged')t.append(el('span','pill bad','Flagged'));
+      const a=el('div','acts'),no=btn('Reject'),ok=btn('Approve','check','p');
+      const go=act=>{if(busy)return;busy=true;err.textContent='';no.disabled=ok.disabled=true;google.script.run.withSuccessHandler(d=>{D=d;busy=false;last=Date.now();render();draw();toast(act==='approve'?'Approved':'Rejected')}).withFailureHandler(e=>{busy=false;no.disabled=ok.disabled=false;err.textContent=e.message||'Something went wrong.'}).act(p.id,act)};
+      no.onclick=()=>go('reject');ok.onclick=()=>go('approve');a.append(no,ok);r.append(t,el('div','sub',phoneFmt(p.phone)+' \u00B7 '+plan1(p.plan)),a);list.append(r)})};
+  const setP=s=>{open=s.open;reg.textContent=s.known?(s.open?'Registrations are open.':'Registrations are paused. Nobody can sign up.'):'Pause is available after the first sign-up.';pb.textContent=s.open?'Pause registrations':'Resume registrations';pb.disabled=!s.known};
+  pb.disabled=true;pb.onclick=()=>{pb.disabled=true;google.script.run.withSuccessHandler(setP).withFailureHandler(e=>{pb.disabled=false;err.textContent=e.message||'Could not change it.'}).setReg(!open)};
+  google.script.run.withSuccessHandler(setP).withFailureHandler(()=>{reg.textContent='Could not read the form state.'}).getReg();
+  draw();body.append(err,list,reg,pb);
+  openSheet('Sign-up requests','New registrations wait here. Nobody gets reminders until you approve them.',[body])}
+function addForm(){
+  const fld=(id,lab,n)=>{const w=el('div','f'),l=el('label',null,lab);l.htmlFor=id;n.id=id;w.append(l,n);return w};
+  const chk=(id,t)=>{const w=el('label','ck'),i=el('input');i.type='checkbox';i.id=id;w.append(i,el('span',null,t));return [w,i]};
+  const name=el('input'),ph=el('input'),pl=el('select'),dt=el('input'),err=el('div','err'),row=el('div','acts'),no=btn('Cancel'),go=btn('Add member','plus','p');
+  name.autocomplete='off';name.maxLength=60;ph.inputMode='numeric';ph.maxLength=10;ph.placeholder='10-digit mobile number';dt.type='date';dt.value=D.today;err.setAttribute('role','alert');
+  D.plans.forEach(p=>{const o=el('option',null,p.name);o.value=p.name;pl.append(o)});
+  const [w1,paid]=chk('pd','Fee already paid'),[w2,cons]=chk('cs','Member agrees to receive WhatsApp renewal reminders');
+  no.onclick=closeSheet;
+  go.onclick=()=>{if(busy)return;err.textContent='';const n=name.value.trim(),p=ph.value.replace(/\D/g,'');
+    if(n.length<2){err.textContent='Enter the member\u2019s name.';name.focus();return}
+    if(!/^[6-9]\d{9}$/.test(p)){err.textContent='Enter a valid 10-digit mobile number.';ph.focus();return}
+    if(!dt.value){err.textContent='Choose a start date.';dt.focus();return}
+    busy=true;go.disabled=no.disabled=true;
+    google.script.run.withSuccessHandler(d=>{D=d;busy=false;last=Date.now();closeSheet();render();toast('Member added')})
+    .withFailureHandler(e=>{busy=false;go.disabled=no.disabled=false;err.textContent=e.message||'Could not add the member.'}).addMember({name:n,phone:p,plan:pl.value,start:dt.value,paid:paid.checked,consent:cons.checked})};
+  row.append(no,go);
+  openSheet('Add a member','For walk-ins who did not scan the QR.',[fld('nm','Name',name),fld('ph','Mobile number',ph),fld('pl','Plan',pl),fld('dt','Start date',dt),w1,w2,err,row])}
+function load(mode){
+  if(!D){$('#list').replaceChildren(el('div','sk'),el('div','sk'),el('div','sk'));$('#msg').textContent=''}
+  google.script.run.withSuccessHandler(d=>{D=d;last=Date.now();render();if(mode==='manual')toast('Up to date')})
+  .withFailureHandler(e=>{if(!D){const b=btn('Try again');b.onclick=()=>load();$('#list').replaceChildren();$('#msg').textContent='Could not load members. '+(e.message||'');$('#msg').append(document.createElement('br'),b)}else if(mode==='manual')toast('Could not refresh. '+(e.message||''),4000)}).getData()}
+$('#rf').append(ico('refresh'));$('#add').append(ico('plus'),document.createTextNode('Add member'));
+$('#rf').onclick=()=>view==='t'?loadA(A&&A.day):load('manual');$('#add').onclick=()=>{if(D)addForm()};
+$('#q').oninput=e=>{q=e.target.value;if(D)render()};$('#so').onchange=e=>{sort=e.target.value;if(D)render()};
+$('#ov').onclick=e=>{if(e.target===$('#ov')&&!busy)closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden&&!busy)closeSheet()});
+$('#sh').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('#sh').querySelectorAll('button,input,select')].filter(x=>!x.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&Date.now()-last>60000&&$('#ov').hidden)load('silent')});
+let view='m',A=null,at='in';const AT={in:'Present',out:'Not seen 14+ days',un:'Unrecognised'};
+function setView(v){view=v;$('#vm').setAttribute('aria-pressed',v==='m');$('#vt').setAttribute('aria-pressed',v==='t');$('#mv').hidden=v!=='m';$('#tv').hidden=v!=='t';$('#add').hidden=v!=='m';if(v==='t'&&!A)loadA('')}
+$('#vm').onclick=()=>setView('m');$('#vt').onclick=()=>setView('t');
+function loadA(day){$('#tv').replaceChildren(el('div','sk'),el('div','sk'));
+  google.script.run.withSuccessHandler(d=>{A=d;renderA()}).withFailureHandler(e=>{const p=el('p','msg','Could not load attendance. '+(e.message||'')),b=btn('Try again');b.onclick=()=>loadA(day);p.append(document.createElement('br'),b);$('#tv').replaceChildren(p)}).getAttendance(day||'')}
+function avatar(n){const a=el('div','av',n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''));a.style.background='hsl('+hue(n)+' 42% 40%)';return a}
+function wa(p,t){return 'https://wa.me/'+p.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}
+function arow(name,sub,bad,link){const c=el('article','mc '+(bad?'bad':'ok')),r=el('div','row'),mi=el('div','mi'),nm=el('div','nm',name);if(bad)nm.append(el('span','pill','Expired'));mi.append(nm,el('div','sub',sub));r.append(avatar(name),mi);
+  if(link){const a=el('a','btn');a.style.flex='none';a.style.padding='0 14px';a.append(ico('chat'),document.createTextNode('WhatsApp'));a.href=link;a.rel='noopener noreferrer';r.append(a)}c.append(r);return c}
+function renderA(){
+  const t=$('#tv'),gy=D?D.gym:'the gym';t.replaceChildren();
+  if(!A.enabled){t.append(el('p','msg','Attendance is not set up yet. Run setupAttendance once in Apps Script.'));return}
+  const dt=el('input'),bar=el('div','tools');dt.type='date';dt.value=A.day;dt.max=A.today;dt.setAttribute('aria-label','Attendance date');dt.onchange=()=>{if(dt.value)loadA(dt.value)};bar.append(dt);
+  const avg=A.week.reduce((s,w)=>s+w.n,0)/7,st=el('section','stats');
+  [[A.present.length,A.day===A.today?'Present today':'Present that day'],[avg.toFixed(1).replace('.0',''),'Daily average, 7 days'],[A.present.filter(p=>p.expired).length,'Expired but visiting'],[A.enough?A.inactive.length:'\u2014','Not seen in 14 days']]
+   .forEach(([v,l])=>{const d=el('div','st');d.style.cursor='default';d.append(el('b',null,v),el('span',null,l));st.append(d)});
+  const mx=Math.max(1,...A.week.map(w=>w.n)),wk=el('div','wk'),pn=el('div','panel');
+  A.week.forEach(w=>{const c=el('div'),i=el('i');i.style.height=Math.round(w.n/mx*60)+'px';c.append(el('span',null,w.n),i,el('span',null,new Date(w.d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short'})));wk.append(c)});pn.append(el('h3',null,'Last 7 days'),wk);
+  const tb=el('nav','tabs'),l=el('div','g');
+  Object.keys(AT).forEach(k=>{const n=k==='in'?A.present.length:k==='out'?A.inactive.length:A.unknown.length,b=el('button','tab',AT[k]+' '+n);b.type='button';b.setAttribute('aria-pressed',at===k);b.onclick=()=>{at=k;renderA()};tb.append(b)});
+  let msg='';
+  if(at==='in'){A.present.forEach(p=>l.append(arow(p.name,p.time+' \u00B7 '+phoneFmt(p.phone),p.expired,p.expired?wa(p.phone,'Hi '+p.name.split(/\s+/)[0]+', your '+gy+' membership ended on '+dateFmt(p.expiry)+'. Please renew at the front desk.'):null)));if(!A.present.length)msg='No check-ins for this day yet.'}
+  else if(at==='out'){if(!A.enough)msg='This needs 14 days of check-in history. Tracking started '+(A.since?dateFmt(A.since):'when the first member scans')+'.';else{A.inactive.forEach(p=>l.append(arow(p.name,p.last?'Last visit '+dateFmt(p.last):'No visit recorded',false,wa(p.phone,'Hi '+p.name.split(/\s+/)[0]+', we have not seen you at '+gy+' for a while. Everything okay? Hope to see you back soon.'))));if(!A.inactive.length)msg='Everyone active has visited in the last 14 days.'}}
+  else{A.unknown.forEach(u=>l.append(arow('Unrecognised number','Ends in '+u.tail+' \u00B7 '+u.time,false,null)));if(!A.unknown.length)msg='No unrecognised scans. Good.'}
+  t.append(bar,st,pn,tb,l);if(msg)t.append(el('p','msg',msg))}
+load();
+</script></body></html>
