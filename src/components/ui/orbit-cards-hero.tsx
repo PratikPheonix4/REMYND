@@ -334,11 +334,15 @@ export function OrbitHero({
         html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(j * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(k, p[5], W.toFixed(1), H, rlabel, rcap, contentType, contentSub) + '</div></div>';
       }
       el.innerHTML = html; spin.appendChild(el);
-      return { el, phi, back: null as boolean | null };
+      const strips = Array.from(el.children).map((s, j) => ({ s, a: phi - arc / 2 + d * (j + .5), back: null as boolean | null }));
+      return { el, strips };
     });
     const place = (a: number) => {
       spin.style.transform = "rotateY(" + a.toFixed(2) + "deg)";
-      panels.forEach((p) => { const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02; if (b !== p.back) { p.back = b; p.el.classList.toggle("bk", b); } });
+      panels.forEach((p) => p.strips.forEach((t) => {
+        const b = Math.cos((t.a + a) * Math.PI / 180) < 0.02;
+        if (b !== t.back) { t.back = b; t.s.classList.toggle("bk", b); }
+      }));
     };
     place(0);
     const onVis = () => { pausedRef.current = document.hidden; };
@@ -360,30 +364,25 @@ export function OrbitHero({
   const MOBILE_CSS = `.chip{display:inline-block;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:700 12px/1 system-ui,sans-serif;line-height:34px;margin:0 6px}
 
 @media (max-width: 767px){
-  .oh .oh-stage{width:100%!important;height:auto!important;transform:none!important}
-  .oh .scene{width:100%!important;height:auto!important}
-  .oh .world{position:static!important}
-  .oh .abs.logo,.oh .abs.menu,.oh .abs.app,.oh .abs.h1,.oh .abs.sub,.oh .abs.btn{position:static!important;display:block;text-align:center;margin:0 auto}
-  .oh .abs.menu{margin:0.5rem 0}
-  .oh .abs.app{margin:0.4rem 0}
-  .oh .abs.menu{width:397px!important}
-  .oh .abs.menu a{padding:0!important}
-  .oh .abs.menu a:nth-child(1){width:82px!important}
-  .oh .abs.menu a:nth-child(2){width:107px!important}
-  .oh .abs.menu a:nth-child(3){width:120px!important}
-  .oh .abs.menu a:nth-child(4){width:67px!important}
-  .oh .abs.h1{font-size:1.5rem;margin:0.8rem 0 0.3rem;line-height:1.25}
-  .oh .abs.sub{font-size:0.9rem;margin:0.3rem 0 0.8rem;max-width:270px}
-  .oh .abs.btn{display:inline-block;margin:0.25rem 0.5rem}
-  .oh .man{left:50%!important;top:66%!important;width:250px!important;height:auto!important;transform:translate(-50%,-50%) scale(0.72)!important}
-  .oh .ringwrap{left:50%!important;top:52%!important;transform:translate(-50%,-50%) scale(0.42)!important}
-  .oh .badge{display:none!important}
-  .oh .abs.corner{position:static!important;display:block;text-align:center;font-size:0.8rem;margin:0.25rem 0}
-  .oh .abs.tl-line,.oh .abs.br-line{display:none!important}
-  .oh .abs.lines{display:none!important}
-  .oh .card{position:static!important;display:inline-block;margin:0.35rem 0.15rem;width:auto!important;height:auto!important;transform:none!important;text-align:center}
-  .oh .card .wave{display:none!important}
-  .oh .card h4,.oh .card p{position:relative!important;left:auto!important;top:auto!important;margin:0.25rem 0}
+  .oh{height:auto!important;padding-bottom:28px}
+  .oh .oh-stage{position:static;display:flex;flex-direction:column;align-items:center;width:100%;height:auto;transform:none}
+  .oh .logo,.oh .app,.oh .menu,.oh .h1,.oh .sub,.oh .btn,.oh .corner{position:static}
+  .oh .logo{order:-3;align-self:flex-start;margin:16px 0 -36px 20px;line-height:44px}
+  .oh .app{order:-2;align-self:flex-end;margin-right:16px;height:44px;border-radius:22px}
+  .oh .menu{order:-1;margin-top:12px;max-width:calc(100% - 24px);height:auto;border-radius:24px;padding:2px}
+  .oh .menu a{height:44px;border-radius:22px;padding:0 10px;font-size:13px}
+  .oh .h1{width:100%;padding:0 16px;margin-top:32px}
+  .oh .h1 .l1,.oh .h1 .l2{font-size:clamp(34px,11vw,56px);line-height:1.08;transform:none}
+  .oh .sub{padding:0 24px;margin-top:14px;font-size:16px;line-height:1.5}
+  .oh .btn{width:min(280px,calc(100% - 48px));margin-top:12px;flex:none}
+  .oh .scene{position:relative;flex:none;align-self:flex-start;left:50%;margin:-420px 0 calc(-561px * (1 - var(--oh-s,.27) * 1.8)) -729px;transform:scale(calc(var(--oh-s,.27) * 1.8));transform-origin:729px 420px}
+  .oh .badge,.oh .lines,.oh .tl-line,.oh .br-line,.oh .br-star{display:none}
+  .oh .oh-stage>.card{position:relative;left:auto;top:auto;width:calc(100% - 40px);height:auto;margin-top:14px;padding:18px 20px;transform:none;animation:none}
+  .oh .card .float{position:static!important}
+  .oh .card .wave,.oh .card .chip{display:none}
+  .oh .card h4,.oh .card p{position:static}
+  .oh .card p{margin-top:6px}
+  .oh .corner{margin-top:18px;text-align:center}
 }
 `;
   const sub = subtitle.split("\n");
