@@ -320,6 +320,42 @@ export function OrbitHero({
     const path = document.createElement("div"); path.className = "path";
     path.style.cssText = "width:" + 2 * (R + 3) + "px;height:" + 2 * (R + 3) + "px;left:" + -(R + 3) + "px;top:" + -(R + 3) + "px;transform:translateY(-52px) rotateX(90deg)";
     spin.parentNode!.insertBefore(path, spin);
+    // Safari / iOS WebKit mis-renders the sliced 3D ring (mirrored and unclipped cards),
+    // so it gets flat cards positioned with the same projection, computed in JS.
+    if (/Apple/.test(navigator.vendor) || /[?&]flat/.test(location.search)) {
+      const scene = rootEl.querySelector(".scene")!;
+      const layer = document.createElement("div");
+      path.remove();
+      layer.style.cssText = "position:absolute;left:0;top:0";
+      scene.appendChild(layer);
+      const rad = Math.PI / 180, D = 1980, rz = -2.8 * rad, rx = 15.7 * rad;
+      const cards = P.map(p => {
+        const W = R * p[1] * rad, H = p[3], rc = p[6] === "text" ? ringCards[p[7]] : undefined;
+        const el = document.createElement("div");
+        el.style.cssText = "position:absolute;left:0;top:0;width:" + W.toFixed(1) + "px;height:" + H + "px";
+        el.innerHTML = inner(p[4], p[5], W.toFixed(1), H, rc?.label || "", rc?.caption || "", p[6], p[7]);
+        layer.appendChild(el);
+        return { el, phi: p[0], y: p[2], W, H };
+      });
+      const draw = (a: number) => cards.forEach((c) => {
+        const t = (c.phi + a) * rad, facing = Math.cos(t);
+        const x = R * Math.sin(t), z = R * facing;
+        const x1 = x * Math.cos(rz) - c.y * Math.sin(rz), y1 = x * Math.sin(rz) + c.y * Math.cos(rz);
+        const y2 = y1 * Math.cos(rx) - z * Math.sin(rx), z2 = y1 * Math.sin(rx) + z * Math.cos(rx);
+        const k = D / (D - z2), X = 907 + (729 + x1 - 907) * k, Y = 747 + (689 + y2 - 747) * k;
+        c.el.style.opacity = String(Math.max(0, Math.min(1, (facing - 0.2) / 0.25)));
+        c.el.style.zIndex = String(Math.round(z2) + 500);
+        c.el.style.transform = "translate(" + (X - c.W / 2).toFixed(1) + "px," + (Y - c.H / 2).toFixed(1) + "px) rotate(-2.8deg) scale(" + (k * Math.max(0.3, facing)).toFixed(3) + "," + k.toFixed(3) + ")";
+      });
+      draw(0);
+      let visible = true, id = 0;
+      const seen = new IntersectionObserver((es) => { visible = es[0].isIntersecting; });
+      seen.observe(rootEl);
+      const start = performance.now();
+      const tick = (now: number) => { if (visible) draw((now - start) / 1000 * SPEED); id = requestAnimationFrame(tick); };
+      if (!rootEl.classList.contains("still")) id = requestAnimationFrame(tick);
+      return () => { seen.disconnect(); cancelAnimationFrame(id); layer.remove(); path.remove(); };
+    }
     const panels = P.map(p => {
       const phi = p[0], arc = p[1], y = p[2], H = p[3], k = p[4], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
         W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
