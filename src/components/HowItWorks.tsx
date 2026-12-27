@@ -32,10 +32,7 @@ export function HowItWorks() {
               transition={{ ease: cubicBezier(0.2, 0.8, 0.2, 1), duration: shared.duration }}
               className="p-6 border rounded-2xl bg-nearblack/5"
             >
-              <span className="block text-xs font-semibold tracking-wider uppercase text-[#1b7a46] mb-1">
-                {step.label}
-              </span>
-              <h3 className="text-lg font-semibold mb-2">{i + 1}. {step.body.split('.')[0]}</h3>
+              <h3 className="text-lg font-semibold mb-2">{i + 1}. {step.label}</h3>
               <p className="text-[#8b8a87]">{step.body}</p>
             </motion.div>
           ))}
