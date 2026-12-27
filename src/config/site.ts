@@ -5,7 +5,7 @@
 
 export const OWNER_NAME = 'Prateek Pati'; // SITE CHANGE: real owner name
 export const CONTACT_EMAIL = 'prateekgwip988@gmail.com'; // SITE CHANGE: real owner email
-export const WHATSAPP_LINK = 'https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20REMYND%20demo%20for%20my%20gym.'; // placeholder constant with prefilled demo message
+export const WHATSAPP_LINK = 'https://wa.me/916370294756?text=Hi%2C%20I%27d%20like%20a%20REMYND%20demo%20for%20my%20gym.'; // placeholder constant with prefilled demo message
 
 export const site = {
   name: 'REMYND',
